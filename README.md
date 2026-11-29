@@ -5,7 +5,7 @@ Tutti i giochi sono progettati per lezioni coinvolgenti nella scuola primaria, c
 
 ---
 
-## 📁 Struttura del Progetto (13 Giochi Interattivi)
+## 📁 Struttura del Progetto (14 Giochi Interattivi)
 
 ```text
 giochi-lim/
@@ -21,6 +21,7 @@ giochi-lim/
     ├── gioco_LIM_body_adventure.html           # Classe 2ª: The Body Adventure (Simon Says, Monster Lab, Memory)
     ├── word_image_match.html                   # Classe 2ª: Word & Picture Match! (Days, Body, Animals, Food, School, Clothes)
     ├── days_of_the_week.html                   # Classe 3ª: Days of the Week (Learn, Flashcards, Quiz, Order, Match)
+    ├── gioco_LIM_verb_to_be.html               # Classe 3ª: To Be Explorers! (Affermativa, Negativa, Interrogativa)
     ├── ninja_cat_prepositions.html             # Classe 4ª: Ninja Cat Prepositions (Team Scoreboard & Luoghi)
     ├── biology_quiz_lim.html                   # Classe 4ª: The Great Micro-Quiz (Scienze CLIL: Cellule, Virus, Batteri)
     ├── gioco_LIM_school_subjects.html          # Classe 5ª: School Subjects Challenge (Quiz, Orario, Speaking & Glossario)
