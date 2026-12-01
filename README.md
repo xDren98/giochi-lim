@@ -5,7 +5,7 @@ Tutti i giochi sono progettati per lezioni coinvolgenti nella scuola primaria, c
 
 ---
 
-## 📁 Struttura del Progetto (14 Giochi Interattivi)
+## 📁 Struttura del Progetto (15 Giochi Interattivi)
 
 ```text
 giochi-lim/
@@ -20,6 +20,7 @@ giochi-lim/
     ├── gioco_LIM_my_body_game.html             # Classe 2ª: My Body Game (Word Match & Missing Vowel a squadre)
     ├── gioco_LIM_body_adventure.html           # Classe 2ª: The Body Adventure (Simon Says, Monster Lab, Memory)
     ├── word_image_match.html                   # Classe 2ª: Word & Picture Match! (Days, Body, Animals, Food, School, Clothes)
+    ├── gioco_LIM_clothes_infinito.html         # Classe 2ª: Clothes Quest! (Gioco Infinito Abbigliamento & Colori)
     ├── days_of_the_week.html                   # Classe 3ª: Days of the Week (Learn, Flashcards, Quiz, Order, Match)
     ├── gioco_LIM_verb_to_be.html               # Classe 3ª: To Be Explorers! (Gioco Infinito: Affermativa, Negativa, Interrogativa)
     ├── ninja_cat_prepositions.html             # Classe 4ª: Ninja Cat Prepositions (Team Scoreboard & Luoghi)
