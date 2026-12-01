@@ -5,7 +5,7 @@ Tutti i giochi sono progettati per lezioni coinvolgenti nella scuola primaria, c
 
 ---
 
-## 📁 Struttura del Progetto (15 Giochi Interattivi)
+## 📁 Struttura del Progetto (16 Giochi Interattivi)
 
 ```text
 giochi-lim/
@@ -25,6 +25,7 @@ giochi-lim/
     ├── gioco_LIM_verb_to_be.html               # Classe 3ª: To Be Explorers! (Gioco Infinito: Affermativa, Negativa, Interrogativa)
     ├── ninja_cat_prepositions.html             # Classe 4ª: Ninja Cat Prepositions (Team Scoreboard & Luoghi)
     ├── biology_quiz_lim.html                   # Classe 4ª: The Great Micro-Quiz (Scienze CLIL: Cellule, Virus, Batteri)
+    ├── gioco_LIM_have_got.html                 # Classe 4ª: Have Got Heroes! (Gioco Infinito Verbo Avere: + / - / ?)
     ├── gioco_LIM_school_subjects.html          # Classe 5ª: School Subjects Challenge (Quiz, Orario, Speaking & Glossario)
     ├── gioco_LIM_daily_routine_invalsi.html    # Classe 5ª: A Day in English! — Missione INVALSI (4 Abilità)
     └── gioco_LIM_avverbi_frequenza_infinito.html # Classe 5ª: Frequency Quest! (Gioco Infinito Avverbi di Frequenza)

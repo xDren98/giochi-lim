@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="referrer" content="no-referrer">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎒 Have Got Heroes! — Il Verbo Avere Infinito (+ / - / ?) • Classe 4ª</title>
+    <script src="educational-speech.js?v=3.0"></script>
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #fff7ed 0%, #fef3c7 48%, #e0f2fe 100%);
+            --primary: #ea580c;
+            --primary-dark: #c2410c;
+            --aff: #16a34a;
+            --aff-bg: #dcfce7;
+            --aff-border: #86efac;
+            --neg: #dc2626;
+            --neg-bg: #fee2e2;
+            --neg-border: #fca5a5;
+            --int: #0284c7;
+            --int-bg: #e0f2fe;
+            --int-border: #7dd3fc;
+            --team-a: #e11d48;
+            --team-b: #2563eb;
+            --slate: #1e293b;
+            --muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka', 'Nunito', system-ui, sans-serif;
+            background: var(--bg-grad);
+            min-height: 100vh;
+            color: var(--slate);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 14px 36px;
+            overflow-x: hidden;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 1060px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            border: 4px solid #ffffff;
+            border-radius: 24px;
+            padding: 14px 18px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: #fff3e0;
+            color: #c2410c;
+            border: 3px solid #fb923c;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.12s, background-color 0.15s;
+            box-shadow: 0 3px 10px rgba(251, 146, 60, 0.2);
+        }
+        .btn-home:hover { background: #ffedd5; transform: translateY(-1px); }
+        .btn-home:active { transform: scale(0.95); }
+
+        .brand-title h1 {
+            font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+            color: var(--primary-dark);
+            line-height: 1.15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .inf-pill {
+            font-size: 0.78rem;
+            background: #ffedd5;
+            color: #9a3412;
+            border: 2px solid #fdba74;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 900;
+        }
+        .brand-title p {
+            font-size: clamp(0.82rem, 1.4vw, 0.96rem);
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--slate);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .ctrl-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+        .ctrl-btn:active { transform: scale(0.95); }
+        .ctrl-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+
+        /* SCOREBOARD */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+        }
+
+        .score-box {
+            background: #f8fafc;
+            border: 3px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+
+        .score-box.team-a { border-color: #fda4af; background: #fff1f2; }
+        .score-box.team-b { border-color: #93c5fd; background: #eff6ff; }
+        .score-box.active-turn-a {
+            border-color: var(--team-a);
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.18);
+            transform: scale(1.02);
+        }
+        .score-box.active-turn-b {
+            border-color: var(--team-b);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+            transform: scale(1.02);
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+        }
+        .turn-tag {
+            font-size: 0.72rem;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-top: 2px;
+            width: fit-content;
+        }
+        .score-val {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+        .team-pts-ctrl {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mini-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.85);
+            color: var(--slate);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+        .mini-btn:active { transform: scale(0.9); }
+
+        /* MAIN MODE TABS */
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid #cbd5e1;
+            border-bottom-width: 6px;
+            color: #334155;
+            padding: 12px 14px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .tab-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* STAGE CARD */
+        .stage {
+            background: #ffffff;
+            border-radius: 28px;
+            border: 5px solid #ffffff;
+            padding: clamp(16px, 3vw, 26px);
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 440px;
+        }
+
+        /* FILTER PILLS BAR */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+
+        .pills-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .pill:hover { border-color: #94a3b8; }
+        .pill.on-all { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+        .pill.on-aff { background: var(--aff); color: #fff; border-color: #15803d; }
+        .pill.on-neg { background: var(--neg); color: #fff; border-color: #b91c1c; }
+        .pill.on-int { background: var(--int); color: #fff; border-color: #0369a1; }
+
+        .bar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .round-badge {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            color: #475569;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.88rem;
+            font-weight: 900;
+        }
+
+        /* BADGES FOR FORMS */
+        .form-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .badge-aff { background: var(--aff-bg); color: #15803d; border: 2px solid var(--aff-border); }
+        .badge-neg { background: var(--neg-bg); color: #b91c1c; border: 2px solid var(--neg-border); }
+        .badge-int { background: var(--int-bg); color: #0369a1; border: 2px solid var(--int-border); }
+
+        /* LEARN MODE (TABELLA MAGICA) */
+        .rule-callout {
+            background: linear-gradient(135deg, #fefce8, #fef3c7);
+            border: 3px solid #fcd34d;
+            border-radius: 20px;
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .rule-callout strong {
+            color: #92400e;
+            font-size: 1.08rem;
+        }
+        .rule-callout p {
+            color: #78350f;
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .learn-card {
+            border-radius: 22px;
+            padding: 16px;
+            border: 3px solid #e2e8f0;
+            border-bottom-width: 6px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: transform 0.14s, box-shadow 0.14s;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .learn-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .learn-card:active { transform: scale(0.97); }
+        .learn-card.speaking {
+            box-shadow: 0 0 0 4px #fbbf24;
+            transform: scale(1.02);
+        }
+
+        .lc-have { background: #ecfdf5; border-color: #6ee7b7; }
+        .lc-has { background: #fff7ed; border-color: #fdba74; }
+
+        .lc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .lc-emoji { font-size: 1.9rem; }
+        .lc-speak {
+            background: rgba(255,255,255,0.9);
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+        .lc-main {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--slate);
+        }
+        .lc-main .verb-hl {
+            color: var(--primary-dark);
+            text-decoration: underline wavy rgba(234, 88, 12, 0.35);
+        }
+        .lc-short {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #0f766e;
+            background: rgba(255,255,255,0.8);
+            padding: 4px 10px;
+            border-radius: 10px;
+            width: fit-content;
+        }
+        .lc-ex {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #334155;
+            margin-top: 2px;
+        }
+        .lc-it {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        /* QUIZ & TRANSFORM PROMPT BOX */
+        .prompt-box {
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 3px solid #cbd5e1;
+            border-radius: 24px;
+            padding: clamp(18px, 3vw, 28px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .visual-scene {
+            font-size: clamp(3rem, 5.5vw, 4.3rem);
+            line-height: 1.1;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+        }
+
+        .sentence-big {
+            font-size: clamp(1.55rem, 3.4vw, 2.45rem);
+            font-weight: 900;
+            color: var(--slate);
+            line-height: 1.35;
+        }
+
+        .blank-slot {
+            display: inline-block;
+            min-width: 115px;
+            padding: 2px 14px;
+            margin: 0 4px;
+            border-radius: 14px;
+            background: #ffedd5;
+            border: 3px dashed #f97316;
+            color: var(--primary-dark);
+            transition: all 0.2s;
+        }
+        .blank-slot.filled-ok {
+            background: #dcfce7;
+            border: 3px solid #16a34a;
+            color: #15803d;
+        }
+        .blank-slot.filled-err {
+            background: #fee2e2;
+            border: 3px solid #dc2626;
+            color: #b91c1c;
+        }
+
+        .it-hint {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            color: #475569;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+            font-weight: 800;
+        }
+
+        /* OPTIONS GRID */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            width: 100%;
+        }
+
+        .opt-btn {
+            background: #fff7ed;
+            border: 3px solid #fdba74;
+            border-bottom-width: 7px;
+            color: #7c2d12;
+            border-radius: 22px;
+            padding: clamp(16px, 2.4vw, 22px) 16px;
+            font-family: inherit;
+            font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.14s, background-color 0.15s, border-color 0.15s;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .opt-btn:hover:not(:disabled) {
+            background: #ffedd5;
+            transform: translateY(-3px);
+        }
+        .opt-btn:active:not(:disabled) {
+            transform: translateY(3px) scale(0.97);
+        }
+        .opt-btn:disabled { cursor: default; }
+
+        .opt-btn.correct {
+            background: #22c55e !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+            animation: popIn 0.3s ease;
+        }
+        .opt-btn.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+            animation: shake 0.35s ease;
+        }
+
+        /* BUILDER MODE */
+        .builder-tray {
+            width: 100%;
+            min-height: 86px;
+            background: #ffffff;
+            border: 3px dashed #f97316;
+            border-radius: 22px;
+            padding: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        .builder-tray.ok { border-style: solid; border-color: #16a34a; background: #f0fdf4; }
+        .builder-tray.err { border-style: solid; border-color: #dc2626; background: #fef2f2; animation: shake 0.35s ease; }
+
+        .builder-placeholder {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .word-tile {
+            background: #fff;
+            border: 3px solid #f97316;
+            border-bottom-width: 6px;
+            color: #7c2d12;
+            border-radius: 18px;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.12s, opacity 0.15s;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.14);
+        }
+        .word-tile:hover:not(:disabled) { transform: translateY(-2px); background: #fff7ed; }
+        .word-tile:active:not(:disabled) { transform: scale(0.95); }
+        .word-tile.used {
+            opacity: 0.25;
+            pointer-events: none;
+            transform: scale(0.92);
+        }
+        .word-tile.in-tray {
+            background: #ffedd5;
+            border-color: #c2410c;
+        }
+
+        .builder-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* FEEDBACK & ACTION BAR */
+        .feedback-banner {
+            border-radius: 20px;
+            padding: 14px 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            animation: popIn 0.25s ease;
+        }
+        .feedback-banner.show { display: flex; }
+        .feedback-banner.fb-ok { background: #dcfce7; border: 3px solid #4ade80; color: #14532d; }
+        .feedback-banner.fb-err { background: #fee2e2; border: 3px solid #f87171; color: #7f1d1d; }
+
+        .fb-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .fb-title { font-size: 1.25rem; font-weight: 900; }
+        .fb-sub { font-size: 1rem; font-weight: 700; }
+
+        .fb-btns {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            border: none;
+            border-bottom: 5px solid rgba(0, 0, 0, 0.2);
+            border-radius: 18px;
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.12s, filter 0.14s;
+        }
+        .action-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .action-btn:active { transform: translateY(2px) scale(0.97); }
+        .btn-check { background: #16a34a; color: #fff; border-bottom-color: #15803d; }
+        .btn-clear { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; border-bottom-width: 5px; }
+        .btn-next { background: #ea580c; color: #fff; border-bottom-color: #c2410c; }
+        .btn-speak { background: #f59e0b; color: #fff; border-bottom-color: #b45309; }
+
+        /* TRANSFORM BASE SENTENCE */
+        .transform-source {
+            background: #ffffff;
+            border: 3px solid #94a3b8;
+            border-radius: 18px;
+            padding: 12px 22px;
+            font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+            font-weight: 900;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .transform-arrow {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-6px); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .mode-tabs { grid-template-columns: 1fr 1fr; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="app">
+        <!-- HEADER -->
+        <header>
+            <div class="header-top">
+                <div class="header-left">
+                    <a href="../index.html" class="btn-home">🏠 Menu Giochi</a>
+                    <div class="brand-title">
+                        <h1>
+                            <span>🎒 Have Got Heroes!</span>
+                            <span class="inf-pill">♾️ Frasi Infinite</span>
+                        </h1>
+                        <p>Classe 4ª • Verbo AVERE (HAVE GOT / HAS GOT): Affermativa (+), Negativa (-) e Interrogativa (?)</p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button id="btnTeamMode" class="ctrl-btn" onclick="toggleTeamMode()">👥 Modalità Squadre: OFF</button>
+                    <button id="btnHintToggle" class="ctrl-btn active" onclick="toggleHints()">🇮🇹 Aiuto: ON</button>
+                    <button id="btnAudio" class="ctrl-btn active" onclick="toggleAudio()">🔊 Audio: ON</button>
+                </div>
+            </div>
+
+            <!-- SCOREBOARD -->
+            <div class="scoreboard" id="scoreboardSingle">
+                <div class="score-box">
+                    <div class="score-label">⭐ Punti</div>
+                    <div class="score-val" id="valPoints">0</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">🔥 Serie</div>
+                    <div class="score-val" id="valStreak">0</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">✅ Corrette</div>
+                    <div class="score-val" id="valCorrect">0 / 0</div>
+                </div>
+            </div>
+
+            <div class="scoreboard hidden" id="scoreboardTeams">
+                <div class="score-box team-a active-turn-a" id="cardTeamA" onclick="setTurn('A')" style="cursor:pointer;" title="Tocca per dare il turno a Team A">
+                    <div class="score-label">
+                        <span>🔴 Team A</span>
+                        <span class="turn-tag" id="tagTurnA" style="background:#e11d48;">TOCCA A VOI!</span>
+                    </div>
+                    <div class="team-pts-ctrl">
+                        <button class="mini-btn" onclick="event.stopPropagation(); adjustTeam('A', -1)">-</button>
+                        <div class="score-val" id="scoreTeamA" style="color:#e11d48;">0</div>
+                        <button class="mini-btn" onclick="event.stopPropagation(); adjustTeam('A', 1)">+</button>
+                    </div>
+                </div>
+                <div class="score-box team-b" id="cardTeamB" onclick="setTurn('B')" style="cursor:pointer;" title="Tocca per dare il turno a Team B">
+                    <div class="score-label">
+                        <span>🔵 Team B</span>
+                        <span class="turn-tag hidden" id="tagTurnB" style="background:#2563eb;">TOCCA A VOI!</span>
+                    </div>
+                    <div class="team-pts-ctrl">
+                        <button class="mini-btn" onclick="event.stopPropagation(); adjustTeam('B', -1)">-</button>
+                        <div class="score-val" id="scoreTeamB" style="color:#2563eb;">0</div>
+                        <button class="mini-btn" onclick="event.stopPropagation(); adjustTeam('B', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MODE NAVIGATION -->
+        <nav class="mode-tabs">
+            <button class="tab-btn active" onclick="switchMode('learn', this)">📖 Tabella Regole</button>
+            <button class="tab-btn" onclick="switchMode('quiz', this)">🎯 Completa la Frase</button>
+            <button class="tab-btn" onclick="switchMode('builder', this)">🧱 Costruisci la Frase</button>
+            <button class="tab-btn" onclick="switchMode('transform', this)">🔄 Trasforma + / - / ?</button>
+        </nav>
+
+        <!-- MAIN STAGE -->
+        <main class="stage">
+
+            <!-- 1. LEARN MODE -->
+            <section id="sec-learn">
+                <div class="filter-bar">
+                    <div class="pills-group">
+                        <button class="pill on-aff" id="learnPillAff" onclick="setLearnForm('aff')">✅ Affermativa (+)</button>
+                        <button class="pill" id="learnPillNeg" onclick="setLearnForm('neg')">❌ Negativa (-)</button>
+                        <button class="pill" id="learnPillInt" onclick="setLearnForm('int')">❓ Interrogativa (?)</button>
+                        <button class="pill" id="learnPillShort" onclick="setLearnForm('short')">💬 Risposte Brevi</button>
+                    </div>
+                    <span style="font-size:0.9rem; font-weight:800; color:#64748b;">👆 Tocca ogni card per ascoltare!</span>
+                </div>
+
+                <div class="rule-callout" id="learnRuleBox" style="margin-top:12px;"></div>
+                <div class="learn-grid" id="learnGrid"></div>
+            </section>
+
+            <!-- 2. QUIZ MODE -->
+            <section id="sec-quiz" class="hidden">
+                <div class="filter-bar">
+                    <div class="pills-group" id="quizFilterPills">
+                        <button class="pill on-all" onclick="setQuizFilter('all', this)">🌈 Tutte</button>
+                        <button class="pill" onclick="setQuizFilter('aff', this)">✅ Affermativa (+)</button>
+                        <button class="pill" onclick="setQuizFilter('neg', this)">❌ Negativa (-)</button>
+                        <button class="pill" onclick="setQuizFilter('int', this)">❓ Interrogativa (?)</button>
+                    </div>
+                    <div class="bar-right">
+                        <span class="round-badge" id="quizCounter">♾️ Frase #1</span>
+                        <button class="ctrl-btn" onclick="nextQuiz()">⏭️ Salta</button>
+                    </div>
+                </div>
+
+                <div class="prompt-box" style="margin-top:12px;">
+                    <span class="form-badge" id="quizFormBadge">✅ Affermativa (+)</span>
+                    <div class="visual-scene" id="quizEmoji">🐶</div>
+                    <div class="sentence-big" id="quizSentence">I <span class="blank-slot">___</span> a dog.</div>
+                    <div class="it-hint" id="quizHint">🇮🇹 Io ho un cane.</div>
+                </div>
+
+                <div class="options-grid" id="quizOptions" style="margin-top:14px;"></div>
+
+                <div class="feedback-banner" id="quizFeedback" style="margin-top:14px;">
+                    <div class="fb-text">
+                        <div class="fb-title" id="quizFbTitle">Bravo!</div>
+                        <div class="fb-sub" id="quizFbSub"></div>
+                    </div>
+                    <div class="fb-btns">
+                        <button class="action-btn btn-speak" onclick="speakCurrentQuiz()">🔊 Ascolta</button>
+                        <button class="action-btn btn-next" onclick="nextQuiz()">Prossima ➡️</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. BUILDER MODE -->
+            <section id="sec-builder" class="hidden">
+                <div class="filter-bar">
+                    <div class="pills-group" id="builderFilterPills">
+                        <button class="pill on-all" onclick="setBuilderFilter('all', this)">🌈 Tutte</button>
+                        <button class="pill" onclick="setBuilderFilter('aff', this)">✅ Affermativa (+)</button>
+                        <button class="pill" onclick="setBuilderFilter('neg', this)">❌ Negativa (-)</button>
+                        <button class="pill" onclick="setBuilderFilter('int', this)">❓ Interrogativa (?)</button>
+                    </div>
+                    <div class="bar-right">
+                        <span class="round-badge" id="builderCounter">♾️ Frase #1</span>
+                        <button class="ctrl-btn" onclick="nextBuilder()">⏭️ Salta</button>
+                    </div>
+                </div>
+
+                <div class="prompt-box" style="margin-top:12px;">
+                    <span class="form-badge" id="builderFormBadge">❓ Interrogativa (?)</span>
+                    <div class="visual-scene" id="builderEmoji">🚲</div>
+                    <div class="it-hint" id="builderHint">🇮🇹 Ha una bicicletta?</div>
+                    <div class="builder-tray" id="builderTray">
+                        <span class="builder-placeholder">Tocca le tessere qui sotto nell'ordine giusto...</span>
+                    </div>
+                    <div class="word-bank" id="builderBank"></div>
+                    <div class="builder-actions" id="builderActions">
+                        <button class="action-btn btn-clear" onclick="clearBuilderTray()">🔄 Svuota</button>
+                        <button class="action-btn btn-check" onclick="checkBuilder()">Controlla ✅</button>
+                    </div>
+                </div>
+
+                <div class="feedback-banner" id="builderFeedback" style="margin-top:14px;">
+                    <div class="fb-text">
+                        <div class="fb-title" id="builderFbTitle">Perfetto!</div>
+                        <div class="fb-sub" id="builderFbSub"></div>
+                    </div>
+                    <div class="fb-btns">
+                        <button class="action-btn btn-speak" onclick="speakCurrentBuilder()">🔊 Ascolta</button>
+                        <button class="action-btn btn-next" onclick="nextBuilder()">Prossima ➡️</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TRANSFORM & SHORT ANSWERS MODE -->
+            <section id="sec-transform" class="hidden">
+                <div class="filter-bar">
+                    <div class="pills-group" id="transformFilterPills">
+                        <button class="pill on-all" onclick="setTransformFilter('all', this)">🌈 Tutto</button>
+                        <button class="pill" onclick="setTransformFilter('to-neg', this)">➕➡️➖ In Negativa</button>
+                        <button class="pill" onclick="setTransformFilter('to-int', this)">➕➡️❓ In Domanda</button>
+                        <button class="pill" onclick="setTransformFilter('short', this)">💬 Risposte Brevi</button>
+                    </div>
+                    <div class="bar-right">
+                        <span class="round-badge" id="transformCounter">♾️ Sfida #1</span>
+                        <button class="ctrl-btn" onclick="nextTransform()">⏭️ Salta</button>
+                    </div>
+                </div>
+
+                <div class="prompt-box" style="margin-top:12px;">
+                    <span class="form-badge" id="transformBadge">🔄 Trasforma in NEGATIVA (-)</span>
+                    <div class="visual-scene" id="transformEmoji">👦🎒</div>
+                    <div class="transform-source" onclick="speakTransformSource()" title="Tocca per ascoltare">
+                        <span>🔊</span>
+                        <span id="transformSourceText">He has got a schoolbag.</span>
+                    </div>
+                    <div class="transform-arrow" id="transformTaskLabel">⬇️ Trasforma nella forma NEGATIVA (-):</div>
+                    <div class="it-hint" id="transformHint">🇮🇹 Lui non ha uno zaino.</div>
+                </div>
+
+                <div class="options-grid" id="transformOptions" style="margin-top:14px;"></div>
+
+                <div class="feedback-banner" id="transformFeedback" style="margin-top:14px;">
+                    <div class="fb-text">
+                        <div class="fb-title" id="transformFbTitle">Fantastico!</div>
+                        <div class="fb-sub" id="transformFbSub"></div>
+                    </div>
+                    <div class="fb-btns">
+                        <button class="action-btn btn-speak" onclick="speakCurrentTransform()">🔊 Ascolta</button>
+                        <button class="action-btn btn-next" onclick="nextTransform()">Prossima ➡️</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           AUDIO & CONFETTI HELPERS (Offline-safe, British English via educational-speech.js)
+        ===================================================================== */
+        window.soundEnabled = true;
+        let showHints = true;
+        let teamMode = false;
+        let currentTurn = 'A';
+        let scoreA = 0, scoreB = 0;
+        let points = 0, streak = 0, totalCorrect = 0, totalAsked = 0;
+        let audioCtx = null;
+
+        function playTone(type) {
+            if (!window.soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                if (type === 'ok') {
+                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.14, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.26);
+                    });
+                } else {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(170, now + 0.22);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                }
+            } catch (e) {}
+        }
+
+        function speakClean(text, onEnd) {
+            if (!window.soundEnabled || typeof window.speakEnglish !== 'function') {
+                if (onEnd) onEnd();
+                return;
+            }
+            window.speakEnglish(text, onEnd);
+        }
+
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cctx = confettiCanvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti(colorSet) {
+            const colors = colorSet || ['#16a34a', '#ea580c', '#0284c7', '#f59e0b', '#ec4899'];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+                    y: window.innerHeight * 0.35,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 12 - 3,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 0.25,
+                    life: 1
+                });
+            }
+            if (!animId) tickConfetti();
+        }
+
+        function tickConfetti() {
+            cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.42;
+                p.rot += p.vrot;
+                p.life -= 0.015;
+                cctx.save();
+                cctx.globalAlpha = Math.max(0, p.life);
+                cctx.translate(p.x, p.y);
+                cctx.rotate(p.rot);
+                cctx.fillStyle = p.color;
+                cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                cctx.restore();
+            });
+            particles = particles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
+            if (particles.length > 0) animId = requestAnimationFrame(tickConfetti);
+            else animId = null;
+        }
+
+        /* =====================================================================
+           CONTROLS & SCOREBOARD
+        ===================================================================== */
+        function toggleAudio() {
+            window.soundEnabled = !window.soundEnabled;
+            if (typeof window.setSpeechEnabled === 'function') window.setSpeechEnabled(window.soundEnabled);
+            if (!window.soundEnabled && typeof window.stopSpeech === 'function') window.stopSpeech();
+            const btn = document.getElementById('btnAudio');
+            btn.textContent = window.soundEnabled ? '🔊 Audio: ON' : '🔇 Audio: OFF';
+            btn.classList.toggle('active', window.soundEnabled);
+        }
+
+        function toggleHints() {
+            showHints = !showHints;
+            const btn = document.getElementById('btnHintToggle');
+            btn.textContent = showHints ? '🇮🇹 Aiuto: ON' : '🇮🇹 Aiuto: OFF';
+            btn.classList.toggle('active', showHints);
+            document.querySelectorAll('.it-hint').forEach(el => {
+                el.classList.toggle('hidden', !showHints);
+            });
+        }
+
+        function toggleTeamMode() {
+            teamMode = !teamMode;
+            const btn = document.getElementById('btnTeamMode');
+            btn.textContent = teamMode ? '🏆 Modalità Squadre: ON' : '👥 Modalità Squadre: OFF';
+            btn.classList.toggle('active', teamMode);
+            document.getElementById('scoreboardSingle').classList.toggle('hidden', teamMode);
+            document.getElementById('scoreboardTeams').classList.toggle('hidden', !teamMode);
+        }
+
+        function setTurn(team) {
+            currentTurn = team;
+            document.getElementById('cardTeamA').classList.toggle('active-turn-a', team === 'A');
+            document.getElementById('cardTeamB').classList.toggle('active-turn-b', team === 'B');
+            document.getElementById('tagTurnA').classList.toggle('hidden', team !== 'A');
+            document.getElementById('tagTurnB').classList.toggle('hidden', team !== 'B');
+        }
+
+        function adjustTeam(team, delta) {
+            if (team === 'A') {
+                scoreA = Math.max(0, scoreA + delta);
+                document.getElementById('scoreTeamA').textContent = scoreA;
+            } else {
+                scoreB = Math.max(0, scoreB + delta);
+                document.getElementById('scoreTeamB').textContent = scoreB;
+            }
+        }
+
+        function recordResult(isOk) {
+            totalAsked++;
+            if (isOk) {
+                totalCorrect++;
+                streak++;
+                points += 10 + Math.min(streak, 5) * 2;
+                playTone('ok');
+                if (teamMode) {
+                    adjustTeam(currentTurn, 1);
+                    launchConfetti(currentTurn === 'A' ? ['#e11d48', '#fda4af', '#fff'] : ['#2563eb', '#93c5fd', '#fff']);
+                    setTurn(currentTurn === 'A' ? 'B' : 'A');
+                } else {
+                    launchConfetti();
+                }
+            } else {
+                streak = 0;
+                playTone('err');
+                if (teamMode) setTurn(currentTurn === 'A' ? 'B' : 'A');
+            }
+            document.getElementById('valPoints').textContent = points;
+            document.getElementById('valStreak').textContent = streak;
+            document.getElementById('valCorrect').textContent = `${totalCorrect} / ${totalAsked}`;
+        }
+
+        /* =====================================================================
+           MODE SWITCHING
+        ===================================================================== */
+        let currentMode = 'learn';
+        function switchMode(mode, btn) {
+            currentMode = mode;
+            if (typeof window.stopSpeech === 'function') window.stopSpeech();
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            ['learn', 'quiz', 'builder', 'transform'].forEach(m => {
+                document.getElementById(`sec-${m}`).classList.toggle('hidden', m !== mode);
+            });
+
+            if (mode === 'quiz' && !currentQuiz) nextQuiz();
+            if (mode === 'builder' && !currentBuilder) nextBuilder();
+            if (mode === 'transform' && !currentTransform) nextTransform();
+        }
+
+        /* =====================================================================
+           1. LEARN MODE (TABELLA MAGICA HAVE GOT / HAS GOT)
+        ===================================================================== */
+        const LEARN_DATA = {
+            aff: {
+                ruleTitle: "✅ Forma Affermativa (+): Soggetto + HAVE GOT / HAS GOT",
+                ruleDesc: "Con He / She / It (3ª persona singolare) si usa HAS GOT ('s got)! Con tutti gli altri (I, You, We, They) si usa HAVE GOT ('ve got)!",
+                cards: [
+                    { cls: "lc-have", emoji: "🙋", subj: "I", verb: "have got", short: "Forma breve: I've got", ex: "I have got a red schoolbag.", it: "Io ho uno zaino rosso.", speech: "I have got a red schoolbag." },
+                    { cls: "lc-have", emoji: "👉", subj: "You", verb: "have got", short: "Forma breve: You've got", ex: "You have got blue eyes.", it: "Tu hai gli occhi azzurri.", speech: "You have got blue eyes." },
+                    { cls: "lc-has", emoji: "👦", subj: "He", verb: "has got", short: "Forma breve: He's got", ex: "He has got a new bike.", it: "Lui ha una bici nuova.", speech: "He has got a new bike." },
+                    { cls: "lc-has", emoji: "👧", subj: "She", verb: "has got", short: "Forma breve: She's got", ex: "She has got brown hair.", it: "Lei ha i capelli castani.", speech: "She has got brown hair." },
+                    { cls: "lc-has", emoji: "🐶", subj: "It", verb: "has got", short: "Forma breve: It's got", ex: "It has got a long tail.", it: "Esso ha una coda lunga.", speech: "It has got a long tail." },
+                    { cls: "lc-have", emoji: "👫", subj: "We", verb: "have got", short: "Forma breve: We've got", ex: "We have got three books.", it: "Noi abbiamo tre libri.", speech: "We have got three books." },
+                    { cls: "lc-have", emoji: "👥", subj: "They", verb: "have got", short: "Forma breve: They've got", ex: "They have got a cute cat.", it: "Loro hanno un gatto carino.", speech: "They have got a cute cat." }
+                ]
+            },
+            neg: {
+                ruleTitle: "❌ Forma Negativa (-): HAVEN'T GOT / HASN'T GOT",
+                ruleDesc: "Aggiungi NOT dopo HAVE o HAS: have not got (haven't got) • has not got (hasn't got). Non usare mai 'don't' con got!",
+                cards: [
+                    { cls: "lc-have", emoji: "🙋❌", subj: "I", verb: "haven't got", short: "Forma intera: have not got", ex: "I haven't got a skateboard.", it: "Io non ho uno skateboard.", speech: "I haven't got a skateboard." },
+                    { cls: "lc-have", emoji: "👉❌", subj: "You", verb: "haven't got", short: "Forma intera: have not got", ex: "You haven't got a parrot.", it: "Tu non hai un pappagallo.", speech: "You haven't got a parrot." },
+                    { cls: "lc-has", emoji: "👦❌", subj: "He", verb: "hasn't got", short: "Forma intera: has not got", ex: "He hasn't got blonde hair.", it: "Lui non ha i capelli biondi.", speech: "He hasn't got blonde hair." },
+                    { cls: "lc-has", emoji: "👧❌", subj: "She", verb: "hasn't got", short: "Forma intera: has not got", ex: "She hasn't got a guitar.", it: "Lei non ha una chitarra.", speech: "She hasn't got a guitar." },
+                    { cls: "lc-has", emoji: "🐱❌", subj: "It", verb: "hasn't got", short: "Forma intera: has not got", ex: "It hasn't got wings.", it: "Non ha le ali.", speech: "It hasn't got wings." },
+                    { cls: "lc-have", emoji: "👫❌", subj: "We", verb: "haven't got", short: "Forma intera: have not got", ex: "We haven't got homework!", it: "Noi non abbiamo compiti!", speech: "We haven't got homework." },
+                    { cls: "lc-have", emoji: "👥❌", subj: "They", verb: "haven't got", short: "Forma intera: have not got", ex: "They haven't got two dogs.", it: "Loro non hanno due cani.", speech: "They haven't got two dogs." }
+                ]
+            },
+            int: {
+                ruleTitle: "❓ Forma Interrogativa (?): HAVE / HAS + Soggetto + GOT ...?",
+                ruleDesc: "Solo HAVE o HAS salta all'inizio davanti al soggetto! GOT resta sempre al suo posto dopo il soggetto!",
+                cards: [
+                    { cls: "lc-have", emoji: "🙋❓", subj: "Have I", verb: "got ...?", short: "Inversione: Have + I + got", ex: "Have I got a pencil?", it: "Ho io una matita?", speech: "Have I got a pencil?" },
+                    { cls: "lc-have", emoji: "👉❓", subj: "Have you", verb: "got ...?", short: "Inversione: Have + you + got", ex: "Have you got a pet?", it: "Hai un animale domestico?", speech: "Have you got a pet?" },
+                    { cls: "lc-has", emoji: "👦❓", subj: "Has he", verb: "got ...?", short: "Inversione: Has + he + got", ex: "Has he got green eyes?", it: "Lui ha gli occhi verdi?", speech: "Has he got green eyes?" },
+                    { cls: "lc-has", emoji: "👧❓", subj: "Has she", verb: "got ...?", short: "Inversione: Has + she + got", ex: "Has she got a sister?", it: "Lei ha una sorella?", speech: "Has she got a sister?" },
+                    { cls: "lc-has", emoji: "🐢❓", subj: "Has it", verb: "got ...?", short: "Inversione: Has + it + got", ex: "Has it got four legs?", it: "Ha quattro zampe?", speech: "Has it got four legs?" },
+                    { cls: "lc-have", emoji: "👫❓", subj: "Have we", verb: "got ...?", short: "Inversione: Have + we + got", ex: "Have we got an apple?", it: "Abbiamo una mela?", speech: "Have we got an apple?" },
+                    { cls: "lc-have", emoji: "👥❓", subj: "Have they", verb: "got ...?", short: "Inversione: Have + they + got", ex: "Have they got a ball?", it: "Loro hanno una palla?", speech: "Have they got a ball?" }
+                ]
+            },
+            short: {
+                ruleTitle: "💬 Risposte Brevi (Short Answers): Yes/No + Pronome + HAVE / HAS!",
+                ruleDesc: "Regola d'oro: nelle risposte brevi NON si mette mai GOT e con YES non si abbrevia! (Yes, I have. / No, he hasn't.)",
+                cards: [
+                    { cls: "lc-have", emoji: "✅👉", subj: "Yes,", verb: "I have.", short: "Mai 'Yes, I have got!'", ex: "Have you got a dog? — Yes, I have.", it: "Hai un cane? — Sì.", speech: "Have you got a dog? Yes, I have." },
+                    { cls: "lc-have", emoji: "❌👉", subj: "No,", verb: "I haven't.", short: "Con NO si usa haven't", ex: "Have you got a cat? — No, I haven't.", it: "Hai un gatto? — No.", speech: "Have you got a cat? No, I haven't." },
+                    { cls: "lc-has", emoji: "✅👦", subj: "Yes,", verb: "he has.", short: "Mai 'Yes, he's!' o 'got'", ex: "Has Tom got a bike? — Yes, he has.", it: "Tom ha una bici? — Sì.", speech: "Has Tom got a bike? Yes, he has." },
+                    { cls: "lc-has", emoji: "❌👧", subj: "No,", verb: "she hasn't.", short: "Con NO si usa hasn't", ex: "Has Anna got blue eyes? — No, she hasn't.", it: "Anna ha gli occhi azzurri? — No.", speech: "Has Anna got blue eyes? No, she hasn't." },
+                    { cls: "lc-have", emoji: "✅👥", subj: "Yes,", verb: "they have.", short: "Plurale: they", ex: "Have they got books? — Yes, they have.", it: "Hanno dei libri? — Sì.", speech: "Have they got books? Yes, they have." },
+                    { cls: "lc-have", emoji: "❌👥", subj: "No,", verb: "they haven't.", short: "Mai 'No, they haven't got'", ex: "Have they got a car? — No, they haven't.", it: "Hanno un'auto? — No.", speech: "Have they got a car? No, they haven't." }
+                ]
+            }
+        };
+
+        function setLearnForm(form) {
+            const map = { aff: 'learnPillAff', neg: 'learnPillNeg', int: 'learnPillInt', short: 'learnPillShort' };
+            const clsMap = { aff: 'on-aff', neg: 'on-neg', int: 'on-int', short: 'on-all' };
+            Object.keys(map).forEach(k => {
+                document.getElementById(map[k]).className = 'pill' + (k === form ? ` ${clsMap[k]}` : '');
+            });
+
+            const data = LEARN_DATA[form];
+            document.getElementById('learnRuleBox').innerHTML = `
+                <div>
+                    <strong>${data.ruleTitle}</strong>
+                    <p>${data.ruleDesc}</p>
+                </div>
+            `;
+
+            const grid = document.getElementById('learnGrid');
+            grid.innerHTML = '';
+            data.cards.forEach(c => {
+                const card = document.createElement('div');
+                card.className = `learn-card ${c.cls}`;
+                card.innerHTML = `
+                    <div class="lc-top">
+                        <span class="lc-emoji">${c.emoji}</span>
+                        <span class="lc-speak">🔊 Ascolta</span>
+                    </div>
+                    <div class="lc-main">${c.subj} <span class="verb-hl">${c.verb}</span></div>
+                    <div class="lc-short">${c.short}</div>
+                    <div class="lc-ex">👉 "${c.ex}"</div>
+                    <div class="lc-it">${c.it}</div>
+                `;
+                card.onclick = () => {
+                    document.querySelectorAll('.learn-card').forEach(x => x.classList.remove('speaking'));
+                    card.classList.add('speaking');
+                    speakClean(c.speech, () => card.classList.remove('speaking'));
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        /* =====================================================================
+           PROCEDURAL INFINITE GENERATOR (700+ COMBINAZIONI UNICHE)
+        ===================================================================== */
+        const SUBJECTS = [
+            { en: 'I', lower: 'I', tokens: ['I'], emoji: '🙋', is3sg: false, aux: 'have', neg: "haven't", intAux: 'Have', answerPron: 'I', itSubj: 'Io', itHave: 'ho', ruleAff: 'Con "I" si usa HAVE GOT!', ruleNeg: 'Con "I" si usa HAVEN\'T GOT!', ruleInt: 'Con "I" la domanda inizia con HAVE!' },
+            { en: 'You', lower: 'you', tokens: ['You'], intTokens: ['you'], emoji: '👉', is3sg: false, aux: 'have', neg: "haven't", intAux: 'Have', answerPron: 'I', itSubj: 'Tu', itHave: 'hai', ruleAff: 'Con "You" si usa HAVE GOT!', ruleNeg: 'Con "You" si usa HAVEN\'T GOT!', ruleInt: 'Con "you" la domanda inizia con HAVE!' },
+            { en: 'He', lower: 'he', tokens: ['He'], intTokens: ['he'], emoji: '👦', is3sg: true, aux: 'has', neg: "hasn't", intAux: 'Has', answerPron: 'he', itSubj: 'Lui', itHave: 'ha', ruleAff: 'Con "He" (3ª persona) si usa HAS GOT!', ruleNeg: 'Con "He" si usa HASN\'T GOT!', ruleInt: 'Con "he" la domanda inizia con HAS!' },
+            { en: 'She', lower: 'she', tokens: ['She'], intTokens: ['she'], emoji: '👧', is3sg: true, aux: 'has', neg: "hasn't", intAux: 'Has', answerPron: 'she', itSubj: 'Lei', itHave: 'ha', ruleAff: 'Con "She" (3ª persona) si usa HAS GOT!', ruleNeg: 'Con "She" si usa HASN\'T GOT!', ruleInt: 'Con "she" la domanda inizia con HAS!' },
+            { en: 'Tom', lower: 'Tom', tokens: ['Tom'], emoji: '🧑', is3sg: true, aux: 'has', neg: "hasn't", intAux: 'Has', answerPron: 'he', itSubj: 'Tom', itHave: 'ha', ruleAff: '"Tom" = He (singolare) ➜ HAS GOT!', ruleNeg: '"Tom" = He ➜ HASN\'T GOT!', ruleInt: '"Tom" = He ➜ domanda con HAS!' },
+            { en: 'Anna', lower: 'Anna', tokens: ['Anna'], emoji: '👧', is3sg: true, aux: 'has', neg: "hasn't", intAux: 'Has', answerPron: 'she', itSubj: 'Anna', itHave: 'ha', ruleAff: '"Anna" = She (singolare) ➜ HAS GOT!', ruleNeg: '"Anna" = She ➜ HASN\'T GOT!', ruleInt: '"Anna" = She ➜ domanda con HAS!' },
+            { en: 'My sister', lower: 'my sister', tokens: ['My', 'sister'], intTokens: ['my', 'sister'], emoji: '👧', is3sg: true, aux: 'has', neg: "hasn't", intAux: 'Has', answerPron: 'she', itSubj: 'Mia sorella', itHave: 'ha', ruleAff: '"My sister" = She (singolare) ➜ HAS GOT!', ruleNeg: '"My sister" = She ➜ HASN\'T GOT!', ruleInt: '"My sister" = She ➜ domanda con HAS!' },
+            { en: 'My brother', lower: 'my brother', tokens: ['My', 'brother'], intTokens: ['my', 'brother'], emoji: '👦', is3sg: true, aux: 'has', neg: "hasn't", intAux: 'Has', answerPron: 'he', itSubj: 'Mio fratello', itHave: 'ha', ruleAff: '"My brother" = He (singolare) ➜ HAS GOT!', ruleNeg: '"My brother" = He ➜ HASN\'T GOT!', ruleInt: '"My brother" = He ➜ domanda con HAS!' },
+            { en: 'We', lower: 'we', tokens: ['We'], intTokens: ['we'], emoji: '👫', is3sg: false, aux: 'have', neg: "haven't", intAux: 'Have', answerPron: 'we', itSubj: 'Noi', itHave: 'abbiamo', ruleAff: 'Con "We" (plurale) si usa HAVE GOT!', ruleNeg: 'Con "We" si usa HAVEN\'T GOT!', ruleInt: 'Con "we" la domanda inizia con HAVE!' },
+            { en: 'They', lower: 'they', tokens: ['They'], intTokens: ['they'], emoji: '👥', is3sg: false, aux: 'have', neg: "haven't", intAux: 'Have', answerPron: 'they', itSubj: 'Loro', itHave: 'hanno', ruleAff: 'Con "They" (plurale) si usa HAVE GOT!', ruleNeg: 'Con "They" si usa HAVEN\'T GOT!', ruleInt: 'Con "they" la domanda inizia con HAVE!' },
+            { en: 'Tom and Anna', lower: 'Tom and Anna', tokens: ['Tom and Anna'], intTokens: ['Tom and Anna'], emoji: '👧👦', is3sg: false, aux: 'have', neg: "haven't", intAux: 'Have', answerPron: 'they', itSubj: 'Tom e Anna', itHave: 'hanno', ruleAff: '"Tom and Anna" = They (plurale) ➜ HAVE GOT!', ruleNeg: '"Tom and Anna" = They ➜ HAVEN\'T GOT!', ruleInt: '"Tom and Anna" = They ➜ domanda con HAVE!' },
+            { en: 'My friends', lower: 'my friends', tokens: ['My', 'friends'], intTokens: ['my', 'friends'], emoji: '🤝', is3sg: false, aux: 'have', neg: "haven't", intAux: 'Have', answerPron: 'they', itSubj: 'I miei amici', itHave: 'hanno', ruleAff: '"My friends" = They (plurale) ➜ HAVE GOT!', ruleNeg: '"My friends" = They ➜ HAVEN\'T GOT!', ruleInt: '"My friends" = They ➜ domanda con HAVE!' }
+        ];
+
+        const OBJECTS = [
+            { en: 'a dog', tokens: ['a', 'dog'], it: 'un cane', emoji: '🐶' },
+            { en: 'a cat', tokens: ['a', 'cat'], it: 'un gatto', emoji: '🐱' },
+            { en: 'a rabbit', tokens: ['a', 'rabbit'], it: 'un coniglio', emoji: '🐰' },
+            { en: 'a parrot', tokens: ['a', 'parrot'], it: 'un pappagallo', emoji: '🦜' },
+            { en: 'a new bike', tokens: ['a', 'new bike'], it: 'una bici nuova', emoji: '🚲' },
+            { en: 'a skateboard', tokens: ['a', 'skateboard'], it: 'uno skateboard', emoji: '🛹' },
+            { en: 'a red schoolbag', tokens: ['a', 'red schoolbag'], it: 'uno zaino rosso', emoji: '🎒' },
+            { en: 'a blue pencil case', tokens: ['a', 'blue pencil case'], it: 'un astuccio blu', emoji: '✏️' },
+            { en: 'three books', tokens: ['three', 'books'], it: 'tre libri', emoji: '📚' },
+            { en: 'a guitar', tokens: ['a', 'guitar'], it: 'una chitarra', emoji: '🎸' },
+            { en: 'a football', tokens: ['a', 'football'], it: 'un pallone', emoji: '⚽' },
+            { en: 'blue eyes', tokens: ['blue', 'eyes'], it: 'gli occhi azzurri', emoji: '👀' },
+            { en: 'green eyes', tokens: ['green', 'eyes'], it: 'gli occhi verdi', emoji: '👁️' },
+            { en: 'brown hair', tokens: ['brown', 'hair'], it: 'i capelli castani', emoji: '💇' },
+            { en: 'blonde hair', tokens: ['blonde', 'hair'], it: 'i capelli biondi', emoji: '👱' },
+            { en: 'an apple', tokens: ['an', 'apple'], it: 'una mela', emoji: '🍎' },
+            { en: 'a sandwich', tokens: ['a', 'sandwich'], it: 'un panino', emoji: '🥪' },
+            { en: 'a tablet', tokens: ['a', 'tablet'], it: 'un tablet', emoji: '📱' }
+        ];
+
+        const ANIMAL_FACTS = [
+            { subj: 'The dog', tokens: ['The', 'dog'], answerPron: 'it', is3sg: true, emoji: '🐶', obj: 'four legs', objTokens: ['four', 'legs'], itSubj: 'Il cane', itObj: 'quattro zampe', form: 'aff' },
+            { subj: 'The bird', tokens: ['The', 'bird'], answerPron: 'it', is3sg: true, emoji: '🐦', obj: 'two wings', objTokens: ['two', 'wings'], itSubj: 'L\'uccellino', itObj: 'due ali', form: 'aff' },
+            { subj: 'The fish', tokens: ['The', 'fish'], answerPron: 'it', is3sg: true, emoji: '🐟', obj: 'legs', objTokens: ['legs'], itSubj: 'Il pesce', itObj: 'le gambe', form: 'neg' },
+            { subj: 'The snake', tokens: ['The', 'snake'], answerPron: 'it', is3sg: true, emoji: '🐍', obj: 'arms', objTokens: ['arms'], itSubj: 'Il serpente', itObj: 'le braccia', form: 'neg' },
+            { subj: 'The elephant', tokens: ['The', 'elephant'], answerPron: 'it', is3sg: true, emoji: '🐘', obj: 'big ears', objTokens: ['big', 'ears'], itSubj: 'L\'elefante', itObj: 'grandi orecchie', form: 'aff' },
+            { subj: 'Spiders', tokens: ['Spiders'], answerPron: 'they', is3sg: false, emoji: '🕷️', obj: 'eight legs', objTokens: ['eight', 'legs'], itSubj: 'I ragni', itObj: 'otto zampe', form: 'aff' }
+        ];
+
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        function capFirst(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+
+        const recentKeys = [];
+        function pickUniqueCombo() {
+            for (let attempt = 0; attempt < 25; attempt++) {
+                const s = pick(SUBJECTS);
+                const o = pick(OBJECTS);
+                const key = `${s.en}|${o.en}`;
+                if (!recentKeys.includes(key) || attempt === 24) {
+                    recentKeys.push(key);
+                    if (recentKeys.length > 24) recentKeys.shift();
+                    return { s, o };
+                }
+            }
+        }
+
+        function setFormBadge(el, form) {
+            if (form === 'aff') {
+                el.className = 'form-badge badge-aff';
+                el.textContent = '✅ Forma Affermativa (+)';
+            } else if (form === 'neg') {
+                el.className = 'form-badge badge-neg';
+                el.textContent = '❌ Forma Negativa (-)';
+            } else {
+                el.className = 'form-badge badge-int';
+                el.textContent = '❓ Forma Interrogativa (?)';
+            }
+        }
+
+        /* =====================================================================
+           2. QUIZ MODE (COMPLETA LA FRASE - INFINITO)
+        ===================================================================== */
+        let quizFilter = 'all';
+        let quizCount = 0;
+        let currentQuiz = null;
+        let quizLocked = false;
+
+        function setQuizFilter(f, btn) {
+            quizFilter = f;
+            document.querySelectorAll('#quizFilterPills .pill').forEach(p => p.className = 'pill');
+            const cls = f === 'all' ? 'on-all' : (f === 'aff' ? 'on-aff' : (f === 'neg' ? 'on-neg' : 'on-int'));
+            if (btn) btn.classList.add(cls);
+            nextQuiz();
+        }
+
+        function buildQuizQuestion() {
+            const form = quizFilter === 'all' ? pick(['aff', 'neg', 'int']) : quizFilter;
+            // Occasional animal fact in quiz
+            if (Math.random() < 0.16 && form !== 'int') {
+                const af = pick(ANIMAL_FACTS);
+                const isNeg = af.form === 'neg' || form === 'neg';
+                const fUsed = isNeg ? 'neg' : 'aff';
+                const correct = fUsed === 'aff'
+                    ? (af.is3sg ? 'has got' : 'have got')
+                    : (af.is3sg ? "hasn't got" : "haven't got");
+                const full = `${af.subj} ${correct} ${af.obj}.`;
+                const distractors = fUsed === 'aff'
+                    ? [af.is3sg ? 'have got' : 'has got', af.is3sg ? 'is got' : 'are got', af.is3sg ? 'has' : 'have']
+                    : [af.is3sg ? "haven't got" : "hasn't got", af.is3sg ? "isn't got" : "aren't got", af.is3sg ? "doesn't have got" : "don't have got"];
+                return {
+                    form: fUsed,
+                    emoji: af.emoji,
+                    html: `${af.subj} <span class="blank-slot" id="quizSlot">___</span> ${af.obj}.`,
+                    it: `🇮🇹 ${af.itSubj} ${fUsed === 'neg' ? 'non ' : ''}${af.is3sg ? 'ha' : 'hanno'} ${af.itObj}.`,
+                    correct,
+                    options: shuffle([correct, ...distractors]),
+                    full,
+                    explain: `${af.subj} (${af.is3sg ? 'singolare = It' : 'plurale = They'}) ➜ <strong>${correct}</strong>!`
+                };
+            }
+
+            const { s, o } = pickUniqueCombo();
+
+            if (form === 'aff') {
+                const correct = `${s.aux} got`;
+                const wrongVerb = s.is3sg ? 'have got' : 'has got';
+                const wrongBe = s.is3sg ? 'is got' : 'are got';
+                const wrongNoGot = s.aux;
+                return {
+                    form: 'aff',
+                    emoji: `${s.emoji}${o.emoji}`,
+                    html: `${s.en} <span class="blank-slot" id="quizSlot">___</span> ${o.en}.`,
+                    it: `🇮🇹 ${s.itSubj} ${s.itHave} ${o.it}.`,
+                    correct,
+                    options: shuffle([correct, wrongVerb, wrongBe, wrongNoGot]),
+                    full: `${s.en} ${correct} ${o.en}.`,
+                    explain: s.ruleAff
+                };
+            }
+
+            if (form === 'neg') {
+                const correct = `${s.neg} got`;
+                const wrongVerb = s.is3sg ? "haven't got" : "hasn't got";
+                const wrongBe = s.is3sg ? "isn't got" : "aren't got";
+                const wrongAux = s.is3sg ? "doesn't got" : "don't got";
+                return {
+                    form: 'neg',
+                    emoji: `${s.emoji}❌${o.emoji}`,
+                    html: `${s.en} <span class="blank-slot" id="quizSlot">___</span> ${o.en}.`,
+                    it: `🇮🇹 ${s.itSubj} non ${s.itHave} ${o.it}.`,
+                    correct,
+                    options: shuffle([correct, wrongVerb, wrongBe, wrongAux]),
+                    full: `${s.en} ${correct} ${o.en}.`,
+                    explain: s.ruleNeg
+                };
+            }
+
+            // Interrogative: ask for first auxiliary (Have/Has ... got)
+            const correct = s.intAux;
+            const wrongAux = s.is3sg ? 'Have' : 'Has';
+            const wrongBe = s.is3sg ? 'Is' : (s.en === 'I' ? 'Am' : 'Are');
+            const wrongDo = s.is3sg ? 'Does' : 'Do';
+            return {
+                form: 'int',
+                emoji: `${s.emoji}❓${o.emoji}`,
+                html: `<span class="blank-slot" id="quizSlot">___</span> ${s.lower} got ${o.en}?`,
+                it: `🇮🇹 ${s.itSubj} ${s.itHave} ${o.it}?`,
+                correct,
+                options: shuffle([correct, wrongAux, wrongBe, wrongDo]),
+                full: `${correct} ${s.lower} got ${o.en}?`,
+                explain: `${s.ruleInt} ("got" resta dopo il soggetto!)`
+            };
+        }
+
+        function nextQuiz() {
+            quizLocked = false;
+            quizCount++;
+            currentQuiz = buildQuizQuestion();
+            document.getElementById('quizCounter').textContent = `♾️ Frase #${quizCount}`;
+            setFormBadge(document.getElementById('quizFormBadge'), currentQuiz.form);
+            document.getElementById('quizEmoji').textContent = currentQuiz.emoji;
+            document.getElementById('quizSentence').innerHTML = currentQuiz.html;
+
+            const hintEl = document.getElementById('quizHint');
+            hintEl.textContent = currentQuiz.it;
+            hintEl.classList.toggle('hidden', !showHints);
+
+            document.getElementById('quizFeedback').className = 'feedback-banner';
+
+            const grid = document.getElementById('quizOptions');
+            grid.innerHTML = '';
+            currentQuiz.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'opt-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkQuiz(btn, opt);
+                grid.appendChild(btn);
+            });
+        }
+
+        function checkQuiz(btn, chosen) {
+            if (quizLocked) return;
+            quizLocked = true;
+            const isOk = chosen === currentQuiz.correct;
+            const slot = document.getElementById('quizSlot');
+            if (slot) {
+                slot.textContent = currentQuiz.correct;
+                slot.classList.add(isOk ? 'filled-ok' : 'filled-err');
+            }
+
+            document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === currentQuiz.correct) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('quizFeedback');
+            const fbTitle = document.getElementById('quizFbTitle');
+            const fbSub = document.getElementById('quizFbSub');
+
+            if (isOk) {
+                fb.className = 'feedback-banner fb-ok show';
+                fbTitle.textContent = pick(['🎉 Bravissimo!', '⭐ Perfetto!', '🌟 Ottimo lavoro!', '👏 Fantastico!']);
+                fbSub.innerHTML = `${currentQuiz.full} — ${currentQuiz.explain}`;
+                recordResult(true);
+                speakClean(currentQuiz.full);
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback-banner fb-err show';
+                fbTitle.textContent = `❌ Attenzione! La risposta esatta è: "${currentQuiz.correct}"`;
+                fbSub.innerHTML = `${currentQuiz.full} — ${currentQuiz.explain}`;
+                recordResult(false);
+                speakClean(currentQuiz.full);
+            }
+        }
+
+        function speakCurrentQuiz() {
+            if (currentQuiz) speakClean(currentQuiz.full);
+        }
+
+        /* =====================================================================
+           3. BUILDER MODE (COSTRUISCI LA FRASE - INFINITO)
+        ===================================================================== */
+        let builderFilter = 'all';
+        let builderCount = 0;
+        let currentBuilder = null;
+        let builderLocked = false;
+        let selectedTileIndices = [];
+
+        function setBuilderFilter(f, btn) {
+            builderFilter = f;
+            document.querySelectorAll('#builderFilterPills .pill').forEach(p => p.className = 'pill');
+            const cls = f === 'all' ? 'on-all' : (f === 'aff' ? 'on-aff' : (f === 'neg' ? 'on-neg' : 'on-int'));
+            if (btn) btn.classList.add(cls);
+            nextBuilder();
+        }
+
+        function buildBuilderChallenge() {
+            const form = builderFilter === 'all' ? pick(['aff', 'neg', 'int']) : builderFilter;
+            const { s, o } = pickUniqueCombo();
+
+            let tokens = [];
+            let it = '';
+            let explain = '';
+
+            if (form === 'aff') {
+                tokens = [...s.tokens, s.aux, 'got', ...o.tokens.slice(0, -1), o.tokens[o.tokens.length - 1] + '.'];
+                it = `🇮🇹 ${s.itSubj} ${s.itHave} ${o.it}.`;
+                explain = `${s.ruleAff} Ordine: Soggetto + ${s.aux} + got + resto.`;
+            } else if (form === 'neg') {
+                tokens = [...s.tokens, s.neg, 'got', ...o.tokens.slice(0, -1), o.tokens[o.tokens.length - 1] + '.'];
+                it = `🇮🇹 ${s.itSubj} non ${s.itHave} ${o.it}.`;
+                explain = `${s.ruleNeg} Ordine: Soggetto + ${s.neg} + got + resto.`;
+            } else {
+                const intSubjTokens = s.intTokens || s.tokens;
+                tokens = [s.intAux, ...intSubjTokens, 'got', ...o.tokens.slice(0, -1), o.tokens[o.tokens.length - 1] + '?'];
+                it = `🇮🇹 ${s.itSubj} ${s.itHave} ${o.it}?`;
+                explain = `${s.ruleInt} ("${s.intAux}" all'inizio, poi il soggetto, poi "got"!)`;
+            }
+
+            const answer = tokens.join(' ');
+            let shuffled = shuffle(tokens);
+            if (shuffled.join(' ') === answer && tokens.length > 1) {
+                shuffled = shuffle(tokens);
+            }
+
+            return {
+                form,
+                emoji: form === 'neg' ? `${s.emoji}❌${o.emoji}` : (form === 'int' ? `${s.emoji}❓${o.emoji}` : `${s.emoji}${o.emoji}`),
+                it,
+                tokens,
+                shuffled,
+                answer,
+                explain
+            };
+        }
+
+        function nextBuilder() {
+            builderLocked = false;
+            builderCount++;
+            selectedTileIndices = [];
+            currentBuilder = buildBuilderChallenge();
+            document.getElementById('builderCounter').textContent = `♾️ Frase #${builderCount}`;
+            setFormBadge(document.getElementById('builderFormBadge'), currentBuilder.form);
+            document.getElementById('builderEmoji').textContent = currentBuilder.emoji;
+
+            const hintEl = document.getElementById('builderHint');
+            hintEl.textContent = currentBuilder.it;
+            hintEl.classList.toggle('hidden', !showHints);
+
+            document.getElementById('builderFeedback').className = 'feedback-banner';
+            document.getElementById('builderActions').classList.remove('hidden');
+            renderBuilderUI();
+        }
+
+        function renderBuilderUI() {
+            const tray = document.getElementById('builderTray');
+            const bank = document.getElementById('builderBank');
+            tray.className = 'builder-tray';
+            tray.innerHTML = '';
+
+            if (selectedTileIndices.length === 0) {
+                tray.innerHTML = '<span class="builder-placeholder">Tocca le tessere qui sotto nell\'ordine giusto...</span>';
+            } else {
+                selectedTileIndices.forEach((bankIdx, pos) => {
+                    const tile = document.createElement('button');
+                    tile.type = 'button';
+                    tile.className = 'word-tile in-tray';
+                    tile.textContent = currentBuilder.shuffled[bankIdx];
+                    tile.onclick = () => {
+                        if (builderLocked) return;
+                        selectedTileIndices.splice(pos, 1);
+                        renderBuilderUI();
+                    };
+                    tray.appendChild(tile);
+                });
+            }
+
+            bank.innerHTML = '';
+            currentBuilder.shuffled.forEach((word, idx) => {
+                const tile = document.createElement('button');
+                tile.type = 'button';
+                tile.className = 'word-tile' + (selectedTileIndices.includes(idx) ? ' used' : '');
+                tile.textContent = word;
+                tile.onclick = () => {
+                    if (builderLocked || selectedTileIndices.includes(idx)) return;
+                    selectedTileIndices.push(idx);
+                    renderBuilderUI();
+                };
+                bank.appendChild(tile);
+            });
+        }
+
+        function clearBuilderTray() {
+            if (builderLocked) return;
+            selectedTileIndices = [];
+            renderBuilderUI();
+        }
+
+        function checkBuilder() {
+            if (builderLocked) return;
+            if (selectedTileIndices.length < currentBuilder.shuffled.length) {
+                const tray = document.getElementById('builderTray');
+                tray.classList.add('err');
+                setTimeout(() => tray.classList.remove('err'), 400);
+                return;
+            }
+
+            builderLocked = true;
+            const userSentence = selectedTileIndices.map(i => currentBuilder.shuffled[i]).join(' ');
+            const isOk = userSentence === currentBuilder.answer;
+
+            const tray = document.getElementById('builderTray');
+            const fb = document.getElementById('builderFeedback');
+            const fbTitle = document.getElementById('builderFbTitle');
+            const fbSub = document.getElementById('builderFbSub');
+
+            document.getElementById('builderActions').classList.add('hidden');
+
+            if (isOk) {
+                tray.classList.add('ok');
+                fb.className = 'feedback-banner fb-ok show';
+                fbTitle.textContent = '🎉 Frase perfetta!';
+                fbSub.textContent = `${currentBuilder.answer} — ${currentBuilder.explain}`;
+                recordResult(true);
+                speakClean(currentBuilder.answer);
+            } else {
+                tray.classList.add('err');
+                fb.className = 'feedback-banner fb-err show';
+                fbTitle.textContent = '❌ Ordine da sistemare!';
+                fbSub.innerHTML = `Frase corretta: <strong>${currentBuilder.answer}</strong>`;
+                recordResult(false);
+                speakClean(currentBuilder.answer);
+            }
+        }
+
+        function speakCurrentBuilder() {
+            if (currentBuilder) speakClean(currentBuilder.answer);
+        }
+
+        /* =====================================================================
+           4. TRANSFORM (+ / - / ?) & SHORT ANSWERS MODE (INFINITO)
+        ===================================================================== */
+        let transformFilter = 'all';
+        let transformCount = 0;
+        let currentTransform = null;
+        let transformLocked = false;
+
+        function setTransformFilter(f, btn) {
+            transformFilter = f;
+            document.querySelectorAll('#transformFilterPills .pill').forEach(p => p.className = 'pill');
+            if (btn) btn.classList.add('on-all');
+            nextTransform();
+        }
+
+        function buildTransformChallenge() {
+            const type = transformFilter === 'all' ? pick(['to-neg', 'to-int', 'short']) : transformFilter;
+            const { s, o } = pickUniqueCombo();
+
+            if (type === 'to-neg') {
+                const source = `${s.en} ${s.aux} got ${o.en}.`;
+                const correct = `${s.en} ${s.neg} got ${o.en}.`;
+                const wrongAux = `${s.en} ${s.is3sg ? "haven't" : "hasn't"} got ${o.en}.`;
+                const wrongBe = `${s.en} ${s.is3sg ? "isn't" : "aren't"} got ${o.en}.`;
+                const wrongDo = `${s.en} ${s.is3sg ? "doesn't" : "don't"} have got ${o.en}.`;
+                return {
+                    badgeText: '🔄 Trasforma in NEGATIVA (-)',
+                    badgeCls: 'badge-neg',
+                    emoji: `${s.emoji}❌${o.emoji}`,
+                    source,
+                    taskLabel: '⬇️ Trasforma nella forma NEGATIVA (-):',
+                    it: `🇮🇹 ${s.itSubj} non ${s.itHave} ${o.it}.`,
+                    correct,
+                    options: shuffle([correct, wrongAux, wrongBe, wrongDo]),
+                    explain: s.ruleNeg
+                };
+            }
+
+            if (type === 'to-int') {
+                const source = `${s.en} ${s.aux} got ${o.en}.`;
+                const correct = `${s.intAux} ${s.lower} got ${o.en}?`;
+                const wrongAux = `${s.is3sg ? 'Have' : 'Has'} ${s.lower} got ${o.en}?`;
+                const wrongOrder = `${s.intAux} got ${s.lower} ${o.en}?`;
+                const wrongDo = `${s.is3sg ? 'Does' : 'Do'} ${s.lower} have got ${o.en}?`;
+                return {
+                    badgeText: '🔄 Trasforma in DOMANDA (?)',
+                    badgeCls: 'badge-int',
+                    emoji: `${s.emoji}❓${o.emoji}`,
+                    source,
+                    taskLabel: '⬇️ Trasforma nella forma INTERROGATIVA (?):',
+                    it: `🇮🇹 ${s.itSubj} ${s.itHave} ${o.it}?`,
+                    correct,
+                    options: shuffle([correct, wrongAux, wrongOrder, wrongDo]),
+                    explain: `${s.ruleInt} ("got" resta dopo "${s.lower}"!)`
+                };
+            }
+
+            // Short answers
+            const isYes = Math.random() < 0.5;
+            const source = `${s.intAux} ${s.lower} got ${o.en}?`;
+            const pron = s.answerPron;
+            const useHave = (pron === 'I' || pron === 'we' || pron === 'they');
+            const posAux = useHave ? 'have' : 'has';
+            const negAux = useHave ? "haven't" : "hasn't";
+            const correct = isYes ? `Yes, ${pron} ${posAux}.` : `No, ${pron} ${negAux}.`;
+            const wrongGot = isYes ? `Yes, ${pron} ${posAux} got.` : `No, ${pron} ${negAux} got.`;
+            const wrongBe = isYes
+                ? `Yes, ${pron} ${pron === 'I' ? 'am' : (useHave ? 'are' : 'is')}.`
+                : `No, ${pron} ${pron === 'I' ? "'m not" : (useHave ? "aren't" : "isn't")}.`;
+            const wrongOpposite = isYes ? `No, ${pron} ${negAux}.` : `Yes, ${pron} ${posAux}.`;
+
+            return {
+                badgeText: isYes ? '💬 Risposta Breve: SÌ (✅)' : '💬 Risposta Breve: NO (❌)',
+                badgeCls: isYes ? 'badge-aff' : 'badge-neg',
+                emoji: isYes ? `✅ ${o.emoji}` : `❌ ${o.emoji}`,
+                source,
+                taskLabel: isYes ? '⬇️ Rispondi SÌ (risposta breve):' : '⬇️ Rispondi NO (risposta breve):',
+                it: isYes ? '🇮🇹 Sì.' : '🇮🇹 No.',
+                correct,
+                options: shuffle([correct, wrongGot, wrongBe, wrongOpposite]),
+                explain: isYes
+                    ? `Con YES non si usa mai "got" né l'abbreviazione: "${correct}"!`
+                    : `Con NO si usa ${negAux} senza "got": "${correct}"!`
+            };
+        }
+
+        function nextTransform() {
+            transformLocked = false;
+            transformCount++;
+            currentTransform = buildTransformChallenge();
+            document.getElementById('transformCounter').textContent = `♾️ Sfida #${transformCount}`;
+            const badge = document.getElementById('transformBadge');
+            badge.className = `form-badge ${currentTransform.badgeCls}`;
+            badge.textContent = currentTransform.badgeText;
+
+            document.getElementById('transformEmoji').textContent = currentTransform.emoji;
+            document.getElementById('transformSourceText').textContent = currentTransform.source;
+            document.getElementById('transformTaskLabel').textContent = currentTransform.taskLabel;
+
+            const hintEl = document.getElementById('transformHint');
+            hintEl.textContent = currentTransform.it;
+            hintEl.classList.toggle('hidden', !showHints);
+
+            document.getElementById('transformFeedback').className = 'feedback-banner';
+
+            const grid = document.getElementById('transformOptions');
+            grid.innerHTML = '';
+            currentTransform.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'opt-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkTransform(btn, opt);
+                grid.appendChild(btn);
+            });
+        }
+
+        function checkTransform(btn, chosen) {
+            if (transformLocked) return;
+            transformLocked = true;
+            const isOk = chosen === currentTransform.correct;
+
+            document.querySelectorAll('#transformOptions .opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === currentTransform.correct) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('transformFeedback');
+            const fbTitle = document.getElementById('transformFbTitle');
+            const fbSub = document.getElementById('transformFbSub');
+
+            if (isOk) {
+                fb.className = 'feedback-banner fb-ok show';
+                fbTitle.textContent = pick(['🎉 Eccellente!', '⭐ Super trasformazione!', '🏆 Perfetto!', '👏 Benissimo!']);
+                fbSub.textContent = currentTransform.explain;
+                recordResult(true);
+                speakClean(currentTransform.correct);
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback-banner fb-err show';
+                fbTitle.textContent = `❌ Era: "${currentTransform.correct}"`;
+                fbSub.textContent = currentTransform.explain;
+                recordResult(false);
+                speakClean(currentTransform.correct);
+            }
+        }
+
+        function speakTransformSource() {
+            if (currentTransform) speakClean(currentTransform.source);
+        }
+        function speakCurrentTransform() {
+            if (currentTransform) speakClean(currentTransform.correct);
+        }
+
+        /* =====================================================================
+           INIT
+        ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            setLearnForm('aff');
+        });
+    </script>
+</body>
+</html>
