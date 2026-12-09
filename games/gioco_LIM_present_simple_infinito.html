@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>⚡ Present Simple Arena! — Sfida Infinita (+ / - / ?) • Classe 5ª</title>
+<script src="educational-speech.js?v=3.0"></script>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --indigo: #4338ca;
+    --violet: #7c3aed;
+    --aff: #16a34a;
+    --neg: #dc2626;
+    --int: #0284c7;
+    --amber: #d97706;
+    --team-a: #e11d48;
+    --team-b: #2563eb;
+    --slate: #0f172a;
+    --muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #ccfbf1 0%, #e0e7ff 50%, #fef3c7 100%);
+    min-height: 100vh;
+    color: var(--slate);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 16px 36px;
+    overflow-x: hidden;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1060px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* HEADER */
+  header {
+    background: rgba(255, 255, 255, 0.96);
+    border: 4px solid #ffffff;
+    border-radius: 24px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .h-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .inf-pill {
+    font-size: 0.78rem;
+    background: #ccfbf1;
+    color: #0f766e;
+    border: 2px solid #5eead4;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+
+  .sub {
+    margin: 2px 0 0;
+    font-size: clamp(0.82rem, 1.4vw, 0.96rem);
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--slate);
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:active { transform: scale(0.95); }
+  .btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+
+  .btn-home {
+    background: #fff3e0;
+    border-color: #fb923c;
+    color: #c2410c;
+  }
+  .btn-home:hover { background: #ffedd5; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: #ffffff;
+    border-color: #115e59;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+
+  /* SCOREBOARD */
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-box.turn-a { border-color: var(--team-a); background: #fff1f2; box-shadow: 0 4px 14px rgba(225, 29, 72, 0.18); transform: scale(1.02); }
+  .stat-box.turn-b { border-color: var(--team-b); background: #eff6ff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18); transform: scale(1.02); }
+
+  .stat-label { font-size: 0.82rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .stat-val { font-size: 1.6rem; font-weight: 900; color: var(--primary-dark); }
+
+  .team-adj { display: flex; align-items: center; gap: 5px; }
+  .mini-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-btn:active { transform: scale(0.9); }
+
+  /* FILTER PILLS */
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pill:hover { border-color: var(--violet); }
+  .pill.on { background: var(--violet); color: #ffffff; border-color: #5b21b6; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25); }
+
+  /* RULES PANEL */
+  .rules-panel {
+    background: #ffffff;
+    border: 4px solid #99f6e4;
+    border-radius: 24px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .rule-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .rule-card:hover { transform: translateY(-2px); border-color: var(--primary); background: #f0fdfa; }
+  .rule-card strong { color: var(--primary-dark); font-size: 1rem; }
+  .rule-card p { font-size: 0.88rem; color: var(--slate); font-weight: 600; line-height: 1.4; }
+  .rule-ex { font-size: 0.86rem; color: var(--indigo); font-weight: 800; }
+
+  /* STAGE */
+  .stage {
+    background: #ffffff;
+    border: 5px solid #ffffff;
+    border-radius: 28px;
+    padding: clamp(18px, 3vw, 26px);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 400px;
+  }
+
+  .stage-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+  }
+
+  .type-badge {
+    background: #ccfbf1;
+    color: #0f766e;
+    border: 2px solid #5eead4;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .turn-badge {
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+  .turn-badge.a { background: #ffe4e6; color: #be123c; }
+  .turn-badge.b { background: #dbeafe; color: #1d4ed8; }
+  .turn-badge.solo { background: #fef3c7; color: #92400e; }
+
+  .prompt-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 3px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .q-emoji { font-size: clamp(2.4rem, 4.5vw, 3.3rem); }
+
+  .q-main {
+    font-size: clamp(1.3rem, 2.7vw, 2rem);
+    font-weight: 900;
+    color: var(--slate);
+    line-height: 1.35;
+  }
+
+  .blank {
+    display: inline-block;
+    min-width: 105px;
+    padding: 2px 12px;
+    margin: 0 4px;
+    border-radius: 12px;
+    background: #ccfbf1;
+    border: 3px dashed #0f766e;
+    color: #0f766e;
+  }
+  .blank.ok { background: #dcfce7; border-style: solid; border-color: #16a34a; color: #15803d; }
+  .blank.err { background: #fee2e2; border-style: solid; border-color: #dc2626; color: #b91c1c; }
+
+  .source-pill {
+    background: #ffffff;
+    border: 3px solid #94a3b8;
+    border-radius: 16px;
+    padding: 10px 18px;
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    font-weight: 900;
+    color: var(--slate);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .it-hint {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #475569;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    background: #f0fdfa;
+    border: 3px solid #99f6e4;
+    border-bottom-width: 6px;
+    color: #134e4a;
+    border-radius: 18px;
+    padding: 15px 18px;
+    font-family: inherit;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.14s, background 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .opt-btn:hover:not(:disabled) { background: #ccfbf1; transform: translateY(-2px); }
+  .opt-btn:active:not(:disabled) { transform: scale(0.97); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct { background: #16a34a !important; border-color: #14532d !important; color: #ffffff !important; }
+  .opt-btn.wrong { background: #dc2626 !important; border-color: #7f1d1d !important; color: #ffffff !important; animation: shake 0.35s ease; }
+
+  /* WORD ORDER BUILDER */
+  .drop-zone {
+    min-height: 70px;
+    border: 3px dashed #0f766e;
+    border-radius: 18px;
+    padding: 12px;
+    background: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+  .drop-zone.correct { border-color: #16a34a; background: #f0fdf4; border-style: solid; }
+  .drop-zone.wrong { border-color: #dc2626; background: #fef2f2; animation: shake 0.35s ease; }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .w-chip {
+    padding: 11px 17px;
+    border-radius: 14px;
+    border: 3px solid #14b8a6;
+    border-bottom-width: 5px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  }
+  .w-chip.placed { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+  .w-chip:active { transform: scale(0.94); }
+
+  /* FEEDBACK */
+  .feedback-banner {
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .feedback-banner.ok { background: #dcfce7; color: #14532d; border: 3px solid #22c55e; }
+  .feedback-banner.err { background: #fee2e2; color: #7f1d1d; border: 3px solid #ef4444; }
+
+  /* LAP MODAL */
+  .round-modal {
+    background: linear-gradient(135deg, #fef3c7, #ccfbf1);
+    border: 5px solid var(--primary);
+    border-radius: 26px;
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+  }
+
+  .hidden { display: none !important; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+  }
+
+  @media (max-width: 640px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <header>
+    <div class="h-top">
+      <div class="brand">
+        <a href="../index.html" class="btn btn-home" title="Torna all'Hub Giochi">🏠 Menu Giochi</a>
+        <div>
+          <h1><span>⚡ Present Simple Arena!</span> <span class="inf-pill">♾️ Frasi Infinite</span></h1>
+          <p class="sub">Classe 5ª • Affermativa (+), Negativa (-), Interrogativa (?) &amp; Regole 3ª Persona • Giri Infiniti per la LIM</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="modePlayersBtn" class="btn" type="button">👥 2 Squadre: OFF</button>
+        <button id="lapModeBtn" class="btn" type="button">🏁 Giri da 10</button>
+        <button id="hintBtn" class="btn active" type="button">🇮🇹 Aiuto ON</button>
+        <button id="soundBtn" class="btn active" type="button">🔊 Audio ON</button>
+        <button id="helpBtn" class="btn" type="button">📌 Regole</button>
+        <button id="resetBtn" class="btn" type="button">🔄 Azzera</button>
+      </div>
+    </div>
+
+    <!-- SCOREBOARD -->
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <!-- CHALLENGE PILLS -->
+    <div class="mode-bar">
+      <span style="font-size:0.85rem; font-weight:800; color:var(--muted);">Sfide:</span>
+      <button class="pill on" data-cat="all" type="button">🎲 Tutto Misto (Infinito)</button>
+      <button class="pill" data-cat="fill" type="button">🎯 Completa il Verbo</button>
+      <button class="pill" data-cat="spelling" type="button">✨ Regola -S / -ES / -IES</button>
+      <button class="pill" data-cat="negint" type="button">❌❓ Do / Does / Don't / Doesn't</button>
+      <button class="pill" data-cat="builder" type="button">🧱 Costruisci la Frase</button>
+      <button class="pill" data-cat="fix" type="button">🕵️ Trova Errore &amp; Trasforma</button>
+    </div>
+  </header>
+
+  <!-- RULES DRAWER -->
+  <section id="rulesPanel" class="rules-panel hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong style="font-size:1.15rem; color:var(--primary-dark);">📌 Ripasso Lampo: Present Simple (Tocca una card per ascoltare!)</strong>
+      <button id="closeRulesBtn" class="btn" type="button" style="padding:5px 12px;">Chiudi ✖</button>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card" onclick="say('I play football. She plays football.')">
+        <strong>✅ 1. Affermativa (+)</strong>
+        <p>Con <b>I / You / We / They</b> verbo base. Con <b>He / She / It</b> si aggiunge <b>-S</b>!</p>
+        <span class="rule-ex">🔊 I play • She plays</span>
+      </div>
+      <div class="rule-card" onclick="say('He watches TV. She studies English. Tom has lunch.')">
+        <strong>✨ 2. Ortografia 3ª Persona</strong>
+        <p><b>-s, -sh, -ch, -x, -o</b> ➜ <b>+ES</b> (<i>watches, goes</i>)<br>Consonante + <b>y</b> ➜ <b>-IES</b> (<i>studies</i>)<br><b>have</b> ➜ <b>has</b>!</p>
+        <span class="rule-ex">🔊 watches • studies • has</span>
+      </div>
+      <div class="rule-card" onclick="say('I do not like spiders. He does not play tennis.')">
+        <strong>❌ 3. Negativa (-)</strong>
+        <p><b>don't</b> (I/You/We/They) o <b>doesn't</b> (He/She/It) + <b>verbo BASE</b> (via la -s!).</p>
+        <span class="rule-ex">🔊 He doesn't play (MAI plays!)</span>
+      </div>
+      <div class="rule-card" onclick="say('Do you live in Rome? Yes, I do. Does she read books? No, she doesn\'t.')">
+        <strong>❓ 4. Domande (?) &amp; Risposte Brevi</strong>
+        <p><b>Do / Does</b> + soggetto + <b>verbo BASE</b>?<br>Risposte: <i>Yes, he does. / No, he doesn't.</i></p>
+        <span class="rule-ex">🔊 Does she read? Yes, she does.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME STAGE -->
+  <main class="stage" id="gameStage">
+    <div class="stage-top">
+      <span id="typeBadge" class="type-badge">🎯 Completa il Verbo</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="roundBadge" style="font-size:0.9rem; font-weight:800; color:var(--muted);">Giro 1 · Sfida 1/10</span>
+        <span id="turnBadge" class="turn-badge solo">Sfida Singola</span>
+        <button id="skipBtn" class="btn" type="button" style="padding:5px 11px; font-size:0.84rem;">⏭️ Salta</button>
+      </div>
+    </div>
+
+    <div id="questionArea"></div>
+    <div id="feedbackArea" class="hidden"></div>
+  </main>
+
+  <!-- END OF LAP CELEBRATION -->
+  <section id="lapModal" class="round-modal hidden">
+    <div style="font-size:3.4rem;">🏆⚡🎉</div>
+    <h2 id="lapTitle" style="margin:0; font-size:1.85rem; color:var(--primary-dark);">Giro 1 Completato!</h2>
+    <p id="lapSubtitle" style="margin:0; font-size:1.1rem; font-weight:700; color:var(--slate);"></p>
+    <button id="nextLapBtn" class="btn btn-primary" type="button" style="font-size:1.15rem; padding:13px 26px;">
+      🚀 Inizia il prossimo Giro! (Infinito ♾️)
+    </button>
+  </section>
+</div>
+
+<script>
+  // ==================== SOUND, SPEECH & CONFETTI ====================
+  window.soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!window.soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      if (type === 'ok') {
+        [523.25, 659.25, 783.99].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.26);
+        });
+      } else {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+    } catch (e) {}
+  }
+
+  function say(text) {
+    if (window.soundEnabled && typeof window.speakEnglish === 'function') {
+      window.speakEnglish(text);
+    }
+  }
+
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cctx = confettiCanvas.getContext('2d');
+  let particles = [];
+  let animId = null;
+
+  function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeConfetti);
+  resizeConfetti();
+
+  function launchConfetti(colors) {
+    const palette = colors || ['#0f766e', '#16a34a', '#4338ca', '#f59e0b', '#ec4899'];
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 12 - 3,
+        size: Math.random() * 8 + 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      });
+    }
+    if (!animId) tickConfetti();
+  }
+
+  function tickConfetti() {
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.42;
+      p.rot += p.vrot;
+      p.life -= 0.016;
+      cctx.save();
+      cctx.globalAlpha = Math.max(0, p.life);
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.fillStyle = p.color;
+      cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      cctx.restore();
+    });
+    particles = particles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
+    animId = particles.length ? requestAnimationFrame(tickConfetti) : null;
+  }
+
+  // ==================== CURRICULUM DATA POOLS ====================
+  const SUBJECTS = [
+    { en: 'I', lower: 'I', tokens: ['I'], intTokens: ['I'], is3sg: false, answerPron: 'I', poss: 'my', emoji: '🙋', itSubj: 'Io', itIndex: 0 },
+    { en: 'You', lower: 'you', tokens: ['You'], intTokens: ['you'], is3sg: false, answerPron: 'I', poss: 'your', emoji: '👉', itSubj: 'Tu', itIndex: 1 },
+    { en: 'He', lower: 'he', tokens: ['He'], intTokens: ['he'], is3sg: true, answerPron: 'he', poss: 'his', emoji: '👦', itSubj: 'Lui', itIndex: 2 },
+    { en: 'She', lower: 'she', tokens: ['She'], intTokens: ['she'], is3sg: true, answerPron: 'she', poss: 'her', emoji: '👧', itSubj: 'Lei', itIndex: 2 },
+    { en: 'Tom', lower: 'Tom', tokens: ['Tom'], intTokens: ['Tom'], is3sg: true, answerPron: 'he', poss: 'his', emoji: '🧑', itSubj: 'Tom', itIndex: 2 },
+    { en: 'Anna', lower: 'Anna', tokens: ['Anna'], intTokens: ['Anna'], is3sg: true, answerPron: 'she', poss: 'her', emoji: '👧', itSubj: 'Anna', itIndex: 2 },
+    { en: 'My sister', lower: 'my sister', tokens: ['My', 'sister'], intTokens: ['my', 'sister'], is3sg: true, answerPron: 'she', poss: 'her', emoji: '👧', itSubj: 'Mia sorella', itIndex: 2 },
+    { en: 'My brother', lower: 'my brother', tokens: ['My', 'brother'], intTokens: ['my', 'brother'], is3sg: true, answerPron: 'he', poss: 'his', emoji: '👦', itSubj: 'Mio fratello', itIndex: 2 },
+    { en: 'We', lower: 'we', tokens: ['We'], intTokens: ['we'], is3sg: false, answerPron: 'we', poss: 'our', emoji: '👫', itSubj: 'Noi', itIndex: 3 },
+    { en: 'They', lower: 'they', tokens: ['They'], intTokens: ['they'], is3sg: false, answerPron: 'they', poss: 'their', emoji: '👥', itSubj: 'Loro', itIndex: 4 },
+    { en: 'Leo and Mia', lower: 'Leo and Mia', tokens: ['Leo and Mia'], intTokens: ['Leo and Mia'], is3sg: false, answerPron: 'they', poss: 'their', emoji: '👧👦', itSubj: 'Leo e Mia', itIndex: 4 },
+    { en: 'My friends', lower: 'my friends', tokens: ['My', 'friends'], intTokens: ['my', 'friends'], is3sg: false, answerPron: 'they', poss: 'their', emoji: '🤝', itSubj: 'I miei amici', itIndex: 4 }
+  ];
+
+  // itForms: [io, tu, lui/lei, noi, loro]
+  const VERBS = [
+    { base: 'play', s3: 'plays', wrongS: ['playes', 'plais'], rule: 'vocale + y ➜ aggiungi solo -s!', obj: 'football on Saturday', objTokens: ['football', 'on Saturday'], emoji: '⚽', itForms: ['gioco', 'giochi', 'gioca', 'giochiamo', 'giocano'], itObj: 'a calcio il sabato', wh: 'When' },
+    { base: 'read', s3: 'reads', wrongS: ['reades', 'readies'], rule: 'verbo regolare ➜ aggiungi -s!', obj: 'comics in the evening', objTokens: ['comics', 'in the evening'], emoji: '📖', itForms: ['leggo', 'leggi', 'legge', 'leggiamo', 'leggono'], itObj: 'fumetti la sera', wh: 'When' },
+    { base: 'speak', s3: 'speaks', wrongS: ['speakes', 'speakies'], rule: 'verbo regolare ➜ aggiungi -s!', obj: 'English at school', objTokens: ['English', 'at school'], emoji: '🇬🇧', itForms: ['parlo', 'parli', 'parla', 'parliamo', 'parlano'], itObj: 'inglese a scuola', wh: 'Where' },
+    { base: 'eat', s3: 'eats', wrongS: ['eates', 'eaties'], rule: 'verbo regolare ➜ aggiungi -s!', obj: 'pizza on Friday', objTokens: ['pizza', 'on Friday'], emoji: '🍕', itForms: ['mangio', 'mangi', 'mangia', 'mangiamo', 'mangiano'], itObj: 'la pizza il venerdì', wh: 'When' },
+    { base: 'drink', s3: 'drinks', wrongS: ['drinkes', 'drinkies'], rule: 'verbo regolare ➜ aggiungi -s!', obj: 'orange juice for breakfast', objTokens: ['orange juice', 'for breakfast'], emoji: '🍊', itForms: ['bevo', 'bevi', 'beve', 'beviamo', 'bevono'], itObj: 'succo d\'arancia a colazione', wh: 'What' },
+    { base: 'live', s3: 'lives', wrongS: ['livs', 'livees'], rule: 'verbo regolare ➜ aggiungi -s!', obj: 'in a big house', objTokens: ['in a', 'big house'], emoji: '🏠', itForms: ['vivo', 'vivi', 'vive', 'viviamo', 'vivono'], itObj: 'in una casa grande', wh: 'Where' },
+    { base: 'watch', s3: 'watches', wrongS: ['watchs', 'watchies'], rule: 'finisce in -ch ➜ aggiungi -ES!', obj: 'cartoons after dinner', objTokens: ['cartoons', 'after dinner'], emoji: '📺', itForms: ['guardo', 'guardi', 'guarda', 'guardiamo', 'guardano'], itObj: 'i cartoni dopo cena', wh: 'When' },
+    { base: 'wash', s3: 'washes', wrongS: ['washs', 'washies'], rule: 'finisce in -sh ➜ aggiungi -ES!', obj: '{poss} hands before lunch', objTokens: ['{poss}', 'hands'], emoji: '🧼', itForms: ['lavo', 'lavi', 'lava', 'laviamo', 'lavano'], itObj: 'le mani', wh: 'When' },
+    { base: 'brush', s3: 'brushes', wrongS: ['brushs', 'brushies'], rule: 'finisce in -sh ➜ aggiungi -ES!', obj: '{poss} teeth every morning', objTokens: ['{poss}', 'teeth'], emoji: '🪥', itForms: ['lavo', 'lavi', 'lava', 'laviamo', 'lavano'], itObj: 'i denti', wh: 'When' },
+    { base: 'go', s3: 'goes', wrongS: ['gos', 'goies'], rule: 'finisce in -o ➜ aggiungi -ES!', obj: 'to school by bus', objTokens: ['to school', 'by bus'], emoji: '🚌', itForms: ['vado', 'vai', 'va', 'andiamo', 'vanno'], itObj: 'a scuola in autobus', wh: 'How' },
+    { base: 'do', s3: 'does', wrongS: ['dos', 'doies'], rule: 'finisce in -o ➜ aggiungi -ES!', obj: '{poss} homework at home', objTokens: ['{poss}', 'homework'], emoji: '📚', itForms: ['faccio', 'fai', 'fa', 'facciamo', 'fanno'], itObj: 'i compiti', wh: 'Where' },
+    { base: 'study', s3: 'studies', wrongS: ['studys', 'studyes'], rule: 'consonante + y ➜ togli y e metti -IES!', obj: 'Science on Tuesday', objTokens: ['Science', 'on Tuesday'], emoji: '🔬', itForms: ['studio', 'studi', 'studia', 'studiamo', 'studiano'], itObj: 'Scienze il martedì', wh: 'When' },
+    { base: 'tidy', s3: 'tidies', wrongS: ['tidys', 'tidyes'], rule: 'consonante + y ➜ togli y e metti -IES!', obj: '{poss} bedroom on Sunday', objTokens: ['{poss}', 'bedroom'], emoji: '🧹', itForms: ['riordino', 'riordini', 'riordina', 'riordiniamo', 'riordinano'], itObj: 'la cameretta', wh: 'When' },
+    { base: 'ride', s3: 'rides', wrongS: ['rids', 'ridees'], rule: 'verbo regolare ➜ aggiungi -s!', obj: '{poss} bike in the park', objTokens: ['{poss} bike', 'in the park'], emoji: '🚲', itForms: ['guido', 'guidi', 'guida', 'guidiamo', 'guidano'], itObj: 'la bici al parco', wh: 'Where' },
+    { base: 'listen', s3: 'listens', wrongS: ['listenes', 'listenies'], rule: 'verbo regolare ➜ aggiungi -s!', obj: 'to pop music', objTokens: ['to pop', 'music'], emoji: '🎧', itForms: ['ascolto', 'ascolti', 'ascolta', 'ascoltiamo', 'ascoltano'], itObj: 'musica pop', wh: 'When' },
+    { base: 'have', s3: 'has', wrongS: ['haves', 'havees'], rule: 'verbo irregolare: have ➜ HAS!', obj: 'lunch at one o’clock', objTokens: ['lunch', 'at one'], emoji: '🍽️', itForms: ['faccio', 'fai', 'fa', 'facciamo', 'fanno'], itObj: 'pranzo all\'una', wh: 'What time' }
+  ];
+
+  // ==================== HELPERS ====================
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function resolvePoss(str, subj) {
+    return str.replace('{poss}', subj.poss);
+  }
+  function resolveTokens(tokens, subj) {
+    return tokens.map(t => t.replace('{poss}', subj.poss));
+  }
+
+  const recentKeys = [];
+  function pickCombo() {
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const s = pick(SUBJECTS);
+      const v = pick(VERBS);
+      const key = `${s.en}|${v.base}`;
+      if (!recentKeys.includes(key) || attempt === 24) {
+        recentKeys.push(key);
+        if (recentKeys.length > 26) recentKeys.shift();
+        return { s, v };
+      }
+    }
+  }
+
+  // ==================== GENERATORS ====================
+  function genFillQuestion() {
+    const { s, v } = pickCombo();
+    const obj = resolvePoss(v.obj, s);
+    const modeRoll = Math.random();
+
+    if (modeRoll < 0.55) {
+      // Affirmative fill
+      const correct = s.is3sg ? v.s3 : v.base;
+      const distractors = s.is3sg
+        ? [v.base, v.wrongS[0], v.wrongS[1]]
+        : [v.s3, v.wrongS[0], v.wrongS[1]];
+      const full = `${s.en} ${correct} ${obj}.`;
+      return {
+        cat: 'fill',
+        badge: '🎯 Completa il Verbo (+)',
+        emoji: `${s.emoji}${v.emoji}`,
+        html: `${s.en} <span class="blank" id="qBlank">___</span> ${obj}.`,
+        it: `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}.`,
+        correct,
+        options: shuffle([correct, ...distractors]),
+        spoken: full,
+        explain: s.is3sg
+          ? `Con ${s.en} (3ª persona singolare): ${v.rule} ➜ <strong>${correct}</strong>!`
+          : `Con ${s.en} si usa sempre la forma base: <strong>${correct}</strong>!`
+      };
+    } else if (modeRoll < 0.8) {
+      // Negative fill: subject + don't/doesn't + ___ (tests base form trap!)
+      const negAux = s.is3sg ? "doesn't" : "don't";
+      const correct = v.base;
+      const distractors = [v.s3, v.wrongS[0], v.wrongS[1]];
+      const full = `${s.en} ${negAux} ${v.base} ${obj}.`;
+      return {
+        cat: 'fill',
+        badge: '🎯 Verbo dopo Don\'t / Doesn\'t (-)',
+        emoji: `${s.emoji}❌${v.emoji}`,
+        html: `${s.en} ${negAux} <span class="blank" id="qBlank">___</span> ${obj}.`,
+        it: `🇮🇹 ${s.itSubj} non ${v.itForms[s.itIndex]} ${v.itObj}.`,
+        correct,
+        options: shuffle([correct, ...distractors]),
+        spoken: full,
+        explain: `Dopo <strong>${negAux}</strong> il verbo torna SEMPRE alla forma base (senza -s!): <strong>${v.base}</strong>!`
+      };
+    } else {
+      // Interrogative fill: Do/Does + subj + ___
+      const intAux = s.is3sg ? 'Does' : 'Do';
+      const correct = v.base;
+      const distractors = [v.s3, v.wrongS[0], v.wrongS[1]];
+      const full = `${intAux} ${s.lower} ${v.base} ${obj}?`;
+      return {
+        cat: 'fill',
+        badge: '🎯 Verbo nella Domanda (?)',
+        emoji: `${s.emoji}❓${v.emoji}`,
+        html: `${intAux} ${s.lower} <span class="blank" id="qBlank">___</span> ${obj}?`,
+        it: `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}?`,
+        correct,
+        options: shuffle([correct, ...distractors]),
+        spoken: full,
+        explain: `Quando c'è <strong>${intAux}</strong> nella domanda, il verbo resta alla forma base: <strong>${v.base}</strong>!`
+      };
+    }
+  }
+
+  function genSpellingQuestion() {
+    const v = pick(VERBS);
+    const subj = pick(SUBJECTS.filter(x => x.is3sg));
+    const options = shuffle([v.s3, v.base, v.wrongS[0], v.wrongS[1]]);
+    const full = `${subj.en} ${v.s3}.`;
+    return {
+      cat: 'spelling',
+      badge: '✨ Ortografia 3ª Persona (-S / -ES / -IES)',
+      emoji: `${subj.emoji}${v.emoji}`,
+      html: `Con <strong>${subj.en}</strong>, come diventa "<u>${v.base}</u>"?<br>${subj.en} <span class="blank" id="qBlank">___</span>`,
+      it: `🇮🇹 Regola ortografica della 3ª persona singolare (${subj.itSubj})`,
+      correct: v.s3,
+      options,
+      spoken: `${v.base}! ${subj.en} ${v.s3}.`,
+      explain: `${v.rule} Quindi: <strong>${subj.en} ${v.s3}</strong>!`
+    };
+  }
+
+  function genNegIntQuestion() {
+    const { s, v } = pickCombo();
+    const obj = resolvePoss(v.obj, s);
+    const isInt = Math.random() < 0.5;
+
+    if (isInt) {
+      const correct = s.is3sg ? 'Does' : 'Do';
+      const wrongAux = s.is3sg ? 'Do' : 'Does';
+      const wrongBe = s.is3sg ? 'Is' : (s.en === 'I' ? 'Am' : 'Are');
+      const wrongHas = s.is3sg ? 'Has' : 'Have';
+      const full = `${correct} ${s.lower} ${v.base} ${obj}?`;
+      return {
+        cat: 'negint',
+        badge: '❓ Scegli Do o Does',
+        emoji: `${s.emoji}❓${v.emoji}`,
+        html: `<span class="blank" id="qBlank">___</span> ${s.lower} ${v.base} ${obj}?`,
+        it: `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}?`,
+        correct,
+        options: shuffle([correct, wrongAux, wrongBe, wrongHas]),
+        spoken: full,
+        explain: s.is3sg
+          ? `Con ${s.en} (He/She/It) le domande al Present Simple iniziano con <strong>Does</strong>!`
+          : `Con ${s.en} le domande al Present Simple iniziano con <strong>Do</strong>!`
+      };
+    } else {
+      const correct = s.is3sg ? "doesn't" : "don't";
+      const wrongAux = s.is3sg ? "don't" : "doesn't";
+      const wrongBe = s.is3sg ? "isn't" : (s.en === 'I' ? "'m not" : "aren't");
+      const wrongHas = s.is3sg ? "hasn't" : "haven't";
+      const full = `${s.en} ${correct} ${v.base} ${obj}.`;
+      return {
+        cat: 'negint',
+        badge: '❌ Scegli Don\'t o Doesn\'t',
+        emoji: `${s.emoji}❌${v.emoji}`,
+        html: `${s.en} <span class="blank" id="qBlank">___</span> ${v.base} ${obj}.`,
+        it: `🇮🇹 ${s.itSubj} non ${v.itForms[s.itIndex]} ${v.itObj}.`,
+        correct,
+        options: shuffle([correct, wrongAux, wrongBe, wrongHas]),
+        spoken: full,
+        explain: s.is3sg
+          ? `Con ${s.en} (3ª persona) si nega con <strong>doesn't</strong> + verbo base!`
+          : `Con ${s.en} si nega con <strong>don't</strong> + verbo base!`
+      };
+    }
+  }
+
+  function genBuilderQuestion() {
+    const { s, v } = pickCombo();
+    const objToks = resolveTokens(v.objTokens, s);
+    const kind = pick(['aff', 'neg', 'int']);
+    let tokens = [];
+    let it = '';
+    let explain = '';
+
+    if (kind === 'aff') {
+      const verbForm = s.is3sg ? v.s3 : v.base;
+      tokens = [...s.tokens, verbForm, ...objToks.slice(0, -1), objToks[objToks.length - 1] + '.'];
+      it = `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}.`;
+      explain = `Ordine affermativo: Soggetto + ${verbForm} + resto.`;
+    } else if (kind === 'neg') {
+      const negAux = s.is3sg ? "doesn't" : "don't";
+      tokens = [...s.tokens, negAux, v.base, ...objToks.slice(0, -1), objToks[objToks.length - 1] + '.'];
+      it = `🇮🇹 ${s.itSubj} non ${v.itForms[s.itIndex]} ${v.itObj}.`;
+      explain = `Ordine negativo: Soggetto + ${negAux} + ${v.base} (base!).`;
+    } else {
+      const intAux = s.is3sg ? 'Does' : 'Do';
+      tokens = [intAux, ...s.intTokens, v.base, ...objToks.slice(0, -1), objToks[objToks.length - 1] + '?'];
+      it = `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}?`;
+      explain = `Ordine interrogativo: ${intAux} + Soggetto + ${v.base} (base!)?`;
+    }
+
+    const answer = tokens.join(' ');
+    let shuffled = shuffle(tokens);
+    if (shuffled.join(' ') === answer && tokens.length > 1) shuffled = shuffle(tokens);
+
+    return {
+      cat: 'builder',
+      badge: `🧱 Costruisci la Frase (${kind === 'aff' ? '+' : kind === 'neg' ? '-' : '?'})`,
+      emoji: `${s.emoji}${v.emoji}`,
+      it,
+      tokens,
+      shuffled: shuffled.map((t, i) => ({ id: i, text: t })),
+      answer,
+      explain
+    };
+  }
+
+  function genFixOrTransformQuestion() {
+    const { s, v } = pickCombo();
+    const obj = resolvePoss(v.obj, s);
+    const mode = pick(['find-good', 'to-neg', 'to-int', 'short']);
+
+    if (mode === 'find-good') {
+      // Spot the grammatically correct sentence among classic 5th grade traps
+      const useNeg = Math.random() < 0.5;
+      if (useNeg) {
+        const aux = s.is3sg ? "doesn't" : "don't";
+        const wrongAux = s.is3sg ? "don't" : "doesn't";
+        const correct = `${s.en} ${aux} ${v.base} ${obj}.`;
+        const w1 = `${s.en} ${aux} ${v.s3} ${obj}.`;
+        const w2 = `${s.en} ${wrongAux} ${v.base} ${obj}.`;
+        return {
+          cat: 'fix',
+          badge: '🕵️ Caccia all\'Errore (-)',
+          emoji: '🔍',
+          source: null,
+          prompt: 'Quale di queste 3 frasi è scritta <strong>BENE</strong>?',
+          it: `🇮🇹 ${s.itSubj} non ${v.itForms[s.itIndex]} ${v.itObj}.`,
+          correct,
+          options: shuffle([correct, w1, w2]),
+          spoken: correct,
+          explain: `Con ${s.en} serve <strong>${aux} + ${v.base}</strong> (senza -s sul verbo!): <em>${correct}</em>`
+        };
+      } else {
+        const intAux = s.is3sg ? 'Does' : 'Do';
+        const wrongAux = s.is3sg ? 'Do' : 'Does';
+        const correct = `${intAux} ${s.lower} ${v.base} ${obj}?`;
+        const w1 = `${intAux} ${s.lower} ${v.s3} ${obj}?`;
+        const w2 = `${wrongAux} ${s.lower} ${v.base} ${obj}?`;
+        return {
+          cat: 'fix',
+          badge: '🕵️ Caccia all\'Errore (?)',
+          emoji: '🔍',
+          source: null,
+          prompt: 'Quale domanda è scritta <strong>BENE</strong>?',
+          it: `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}?`,
+          correct,
+          options: shuffle([correct, w1, w2]),
+          spoken: correct,
+          explain: `Nella domanda: <strong>${intAux}</strong> + soggetto + <strong>${v.base}</strong> (base!): <em>${correct}</em>`
+        };
+      }
+    }
+
+    if (mode === 'to-neg') {
+      const verbAff = s.is3sg ? v.s3 : v.base;
+      const negAux = s.is3sg ? "doesn't" : "don't";
+      const wrongAux = s.is3sg ? "don't" : "doesn't";
+      const source = `${s.en} ${verbAff} ${obj}.`;
+      const correct = `${s.en} ${negAux} ${v.base} ${obj}.`;
+      const w1 = `${s.en} ${negAux} ${v.s3} ${obj}.`;
+      const w2 = `${s.en} ${wrongAux} ${v.base} ${obj}.`;
+      return {
+        cat: 'fix',
+        badge: '🔄 Trasforma in NEGATIVA (-)',
+        emoji: `${s.emoji}❌${v.emoji}`,
+        source,
+        prompt: '⬇️ Trasforma nella forma NEGATIVA (-):',
+        it: `🇮🇹 ${s.itSubj} non ${v.itForms[s.itIndex]} ${v.itObj}.`,
+        correct,
+        options: shuffle([correct, w1, w2]),
+        spoken: correct,
+        explain: `Usiamo <strong>${negAux} + ${v.base}</strong>!`
+      };
+    }
+
+    if (mode === 'to-int') {
+      const verbAff = s.is3sg ? v.s3 : v.base;
+      const intAux = s.is3sg ? 'Does' : 'Do';
+      const wrongAux = s.is3sg ? 'Do' : 'Does';
+      const source = `${s.en} ${verbAff} ${obj}.`;
+      const correct = `${intAux} ${s.lower} ${v.base} ${obj}?`;
+      const w1 = `${intAux} ${s.lower} ${v.s3} ${obj}?`;
+      const w2 = `${wrongAux} ${s.lower} ${v.base} ${obj}?`;
+      return {
+        cat: 'fix',
+        badge: '🔄 Trasforma in DOMANDA (?)',
+        emoji: `${s.emoji}❓${v.emoji}`,
+        source,
+        prompt: '⬇️ Trasforma nella forma INTERROGATIVA (?):',
+        it: `🇮🇹 ${s.itSubj} ${v.itForms[s.itIndex]} ${v.itObj}?`,
+        correct,
+        options: shuffle([correct, w1, w2]),
+        spoken: correct,
+        explain: `Mettiamo <strong>${intAux}</strong> davanti e il verbo base <strong>${v.base}</strong>!`
+      };
+    }
+
+    // Short Answer
+    const isYes = Math.random() < 0.5;
+    const intAux = s.is3sg ? 'Does' : 'Do';
+    const source = `${intAux} ${s.lower} ${v.base} ${obj}?`;
+    const pron = s.answerPron;
+    const useDoes = (pron === 'he' || pron === 'she');
+    const pos = useDoes ? 'does' : 'do';
+    const neg = useDoes ? "doesn't" : "don't";
+    const correct = isYes ? `Yes, ${pron} ${pos}.` : `No, ${pron} ${neg}.`;
+    const w1 = isYes ? `Yes, ${pron} ${useDoes ? 'is' : 'am'}.` : `No, ${pron} ${useDoes ? "isn't" : "aren't"}.`;
+    const w2 = isYes ? `No, ${pron} ${neg}.` : `Yes, ${pron} ${pos}.`;
+    return {
+      cat: 'fix',
+      badge: isYes ? '💬 Risposta Breve: SÌ (✅)' : '💬 Risposta Breve: NO (❌)',
+      emoji: isYes ? '✅' : '❌',
+      source,
+      prompt: isYes ? '⬇️ Scegli la risposta breve SÌ:' : '⬇️ Scegli la risposta breve NO:',
+      it: isYes ? '🇮🇹 Sì.' : '🇮🇹 No.',
+      correct,
+      options: shuffle([correct, w1, w2]),
+      spoken: correct,
+      explain: `Con domande che iniziano con Do/Does, si risponde con <strong>${pos} / ${neg}</strong>!`
+    };
+  }
+
+  // ==================== GAME STATE & ENGINE ====================
+  let twoTeams = false;
+  let lapMode = true;
+  let activeCat = 'all';
+  let currentTurn = 'A';
+  let scoreSolo = 0;
+  let scoreA = 0;
+  let scoreB = 0;
+  let streak = 0;
+  let lapNumber = 1;
+  let questionInLap = 0;
+  let totalPlayed = 0;
+  let showHints = true;
+  let currentQ = null;
+  let locked = false;
+
+  function adjustTeam(team, delta) {
+    if (team === 'A') scoreA = Math.max(0, scoreA + delta);
+    else scoreB = Math.max(0, scoreB + delta);
+    renderScoreboard();
+  }
+
+  function renderScoreboard() {
+    const sb = document.getElementById('scoreboard');
+    if (!twoTeams) {
+      sb.innerHTML = `
+        <div class="stat-box turn-a" style="border-color:#0f766e; background:#f0fdfa;">
+          <div><div class="stat-label">⭐ Punti Totali</div><div class="stat-val">${scoreSolo}</div></div>
+          <div style="font-size:1.8rem;">🏆</div>
+        </div>
+        <div class="stat-box">
+          <div><div class="stat-label">🔥 Serie</div><div class="stat-val">${streak}</div></div>
+          <div style="font-size:1.8rem;">⚡</div>
+        </div>
+        <div class="stat-box">
+          <div><div class="stat-label">♾️ Sfide giocate</div><div class="stat-val">${totalPlayed}</div></div>
+          <div style="font-size:1.8rem;">🎯</div>
+        </div>
+      `;
+    } else {
+      sb.innerHTML = `
+        <div class="stat-box ${currentTurn === 'A' ? 'turn-a' : ''}">
+          <div>
+            <div class="stat-label">🔴 Team A ${currentTurn === 'A' ? '(Tocca!)' : ''}</div>
+            <div class="stat-val" style="color:#e11d48;">${scoreA}</div>
+          </div>
+          <div class="team-adj">
+            <button class="mini-btn" type="button" onclick="adjustTeam('A', -1)">-</button>
+            <button class="mini-btn" type="button" onclick="adjustTeam('A', 1)">+</button>
+          </div>
+        </div>
+        <div class="stat-box ${currentTurn === 'B' ? 'turn-b' : ''}">
+          <div>
+            <div class="stat-label">🔵 Team B ${currentTurn === 'B' ? '(Tocca!)' : ''}</div>
+            <div class="stat-val" style="color:#2563eb;">${scoreB}</div>
+          </div>
+          <div class="team-adj">
+            <button class="mini-btn" type="button" onclick="adjustTeam('B', -1)">-</button>
+            <button class="mini-btn" type="button" onclick="adjustTeam('B', 1)">+</button>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div><div class="stat-label">♾️ Sfide giocate</div><div class="stat-val">${totalPlayed}</div></div>
+          <div style="font-size:1.8rem;">🎯</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('roundBadge').textContent = lapMode
+      ? `Giro ${lapNumber} · Sfida ${questionInLap + 1}/10`
+      : `Modalità Infinita · Sfida #${totalPlayed + 1}`;
+
+    const tb = document.getElementById('turnBadge');
+    if (!twoTeams) {
+      tb.className = 'turn-badge solo';
+      tb.textContent = streak >= 3 ? `🔥 Super Serie x${streak}!` : 'Sfida Singola';
+    } else {
+      tb.className = 'turn-badge ' + (currentTurn === 'A' ? 'a' : 'b');
+      tb.textContent = currentTurn === 'A' ? '🔴 Turno Team A' : '🔵 Turno Team B';
+    }
+  }
+
+  function addPoint(pts = 1) {
+    if (!twoTeams) {
+      scoreSolo += pts;
+      streak++;
+    } else {
+      if (currentTurn === 'A') scoreA += pts;
+      else scoreB += pts;
+    }
+  }
+
+  function recordMiss() {
+    if (!twoTeams) streak = 0;
+  }
+
+  function pickNextQuestion() {
+    let cat = activeCat;
+    if (cat === 'all') {
+      cat = pick(['fill', 'spelling', 'negint', 'builder', 'fix']);
+    }
+    if (cat === 'fill') return genFillQuestion();
+    if (cat === 'spelling') return genSpellingQuestion();
+    if (cat === 'negint') return genNegIntQuestion();
+    if (cat === 'builder') return genBuilderQuestion();
+    return genFixOrTransformQuestion();
+  }
+
+  function showFeedback(isOk, htmlText, spokenText) {
+    const fb = document.getElementById('feedbackArea');
+    fb.className = 'feedback-banner ' + (isOk ? 'ok' : 'err');
+    fb.innerHTML = `
+      <div>${isOk ? '🎉 ' : '❌ '}${htmlText}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${spokenText ? `<button id="fbSpeakBtn" class="btn" type="button">🔊 Ascolta</button>` : ''}
+        <button id="nextQBtn" class="btn btn-primary" type="button">Prossima sfida ➡️</button>
+      </div>
+    `;
+    fb.classList.remove('hidden');
+    if (spokenText) {
+      document.getElementById('fbSpeakBtn').addEventListener('click', () => say(spokenText));
+    }
+    document.getElementById('nextQBtn').addEventListener('click', advanceTurn);
+  }
+
+  function advanceTurn() {
+    totalPlayed++;
+    questionInLap++;
+    if (twoTeams) currentTurn = currentTurn === 'A' ? 'B' : 'A';
+
+    if (lapMode && questionInLap >= 10) {
+      document.getElementById('gameStage').classList.add('hidden');
+      const modal = document.getElementById('lapModal');
+      document.getElementById('lapTitle').textContent = `🎉 Giro ${lapNumber} Completato!`;
+      document.getElementById('lapSubtitle').textContent = twoTeams
+        ? `Punteggio — 🔴 Team A: ${scoreA}  |  🔵 Team B: ${scoreB}`
+        : `Hai accumulato ${scoreSolo} punti finora! Pronto per un altro giro infinito?`;
+      modal.classList.remove('hidden');
+      launchConfetti();
+      renderScoreboard();
+      return;
+    }
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    locked = false;
+    currentQ = pickNextQuestion();
+    document.getElementById('feedbackArea').className = 'hidden';
+    document.getElementById('feedbackArea').innerHTML = '';
+    document.getElementById('typeBadge').textContent = currentQ.badge;
+    renderScoreboard();
+
+    const area = document.getElementById('questionArea');
+    area.innerHTML = '';
+
+    // A) BUILDER
+    if (currentQ.cat === 'builder') {
+      const card = document.createElement('div');
+      card.className = 'prompt-card';
+      card.innerHTML = `
+        <div class="q-emoji">${currentQ.emoji}</div>
+        <div class="q-main" style="font-size:clamp(1.1rem,2vw,1.4rem);">Tocca le tessere nell'ordine giusto!</div>
+        <div class="it-hint ${showHints ? '' : 'hidden'}">${currentQ.it}</div>
+      `;
+      area.appendChild(card);
+
+      const drop = document.createElement('div');
+      drop.className = 'drop-zone';
+      drop.style.marginTop = '12px';
+      const bank = document.createElement('div');
+      bank.className = 'word-bank';
+
+      const selected = [];
+      const available = currentQ.shuffled.slice();
+
+      function renderBuilder() {
+        drop.innerHTML = '';
+        if (!selected.length) {
+          drop.innerHTML = '<span style="color:#64748b; font-weight:700;">Tocca le parole qui sotto...</span>';
+        } else {
+          selected.forEach((tok, idx) => {
+            const c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'w-chip placed';
+            c.textContent = tok.text;
+            c.onclick = () => {
+              if (locked) return;
+              selected.splice(idx, 1);
+              available.push(tok);
+              renderBuilder();
+            };
+            drop.appendChild(c);
+          });
+        }
+        bank.innerHTML = '';
+        available.forEach((tok, idx) => {
+          const c = document.createElement('button');
+          c.type = 'button';
+          c.className = 'w-chip';
+          c.textContent = tok.text;
+          c.onclick = () => {
+            if (locked) return;
+            available.splice(idx, 1);
+            selected.push(tok);
+            renderBuilder();
+          };
+          bank.appendChild(c);
+        });
+      }
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap;';
+      const clearB = document.createElement('button');
+      clearB.type = 'button';
+      clearB.className = 'btn';
+      clearB.textContent = '🔄 Svuota';
+      clearB.onclick = () => {
+        if (locked) return;
+        selected.length = 0;
+        available.length = 0;
+        currentQ.shuffled.forEach(x => available.push(x));
+        renderBuilder();
+      };
+
+      const checkB = document.createElement('button');
+      checkB.type = 'button';
+      checkB.className = 'btn btn-primary';
+      checkB.textContent = '✅ Controlla (+2 punti)';
+      checkB.onclick = () => {
+        if (locked) return;
+        if (selected.length < currentQ.shuffled.length) {
+          drop.classList.add('wrong');
+          setTimeout(() => drop.classList.remove('wrong'), 380);
+          return;
+        }
+        locked = true;
+        const built = selected.map(t => t.text).join(' ');
+        actions.classList.add('hidden');
+        if (built === currentQ.answer) {
+          drop.classList.add('correct');
+          playTone('ok');
+          addPoint(2);
+          launchConfetti();
+          renderScoreboard();
+          say(currentQ.answer);
+          showFeedback(true, `Perfetto (+2 punti)! <em>${currentQ.answer}</em> — ${currentQ.explain}`, currentQ.answer);
+        } else {
+          drop.classList.add('wrong');
+          playTone('err');
+          recordMiss();
+          renderScoreboard();
+          say(currentQ.answer);
+          showFeedback(false, `Ordine corretto: <strong>${currentQ.answer}</strong>`, currentQ.answer);
+        }
+      };
+
+      actions.appendChild(clearB);
+      actions.appendChild(checkB);
+      area.appendChild(drop);
+      area.appendChild(bank);
+      area.appendChild(actions);
+      renderBuilder();
+      return;
+    }
+
+    // B) MULTIPLE CHOICE CHALLENGES (fill, spelling, negint, fix)
+    const card = document.createElement('div');
+    card.className = 'prompt-card';
+
+    if (currentQ.cat === 'fix') {
+      card.innerHTML = `
+        <div class="q-emoji">${currentQ.emoji}</div>
+        ${currentQ.source ? `<div class="source-pill" id="sourcePill" title="Ascolta"><span>🔊</span><span>${currentQ.source}</span></div>` : ''}
+        <div class="q-main" style="font-size:clamp(1.15rem,2.2vw,1.55rem);">${currentQ.prompt}</div>
+        <div class="it-hint ${showHints ? '' : 'hidden'}">${currentQ.it}</div>
+      `;
+      area.appendChild(card);
+      if (currentQ.source) {
+        document.getElementById('sourcePill').addEventListener('click', () => say(currentQ.source));
+      }
+    } else {
+      card.innerHTML = `
+        <div class="q-emoji">${currentQ.emoji}</div>
+        <div class="q-main">${currentQ.html}</div>
+        <div class="it-hint ${showHints ? '' : 'hidden'}">${currentQ.it}</div>
+      `;
+      area.appendChild(card);
+    }
+
+    const container = document.createElement('div');
+    container.className = currentQ.cat === 'fix' ? 'options-list' : 'options-grid';
+    container.style.marginTop = '14px';
+
+    currentQ.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (locked) return;
+        locked = true;
+        const isOk = opt === currentQ.correct;
+        const blank = document.getElementById('qBlank');
+        if (blank) {
+          blank.textContent = currentQ.correct;
+          blank.classList.add(isOk ? 'ok' : 'err');
+        }
+        container.querySelectorAll('.opt-btn').forEach(b => {
+          b.disabled = true;
+          if (b.textContent === currentQ.correct) b.classList.add('correct');
+        });
+        if (isOk) {
+          playTone('ok');
+          addPoint(1);
+          launchConfetti();
+          renderScoreboard();
+          say(currentQ.spoken);
+          showFeedback(true, `Bravissimo! ${currentQ.explain}`, currentQ.spoken);
+        } else {
+          btn.classList.add('wrong');
+          playTone('err');
+          recordMiss();
+          renderScoreboard();
+          say(currentQ.spoken);
+          showFeedback(false, `Attento! ${currentQ.explain}`, currentQ.spoken);
+        }
+      };
+      container.appendChild(btn);
+    });
+    area.appendChild(container);
+  }
+
+  // ==================== UI LISTENERS ====================
+  document.getElementById('modePlayersBtn').addEventListener('click', function () {
+    twoTeams = !twoTeams;
+    this.textContent = twoTeams ? '👥 2 Squadre: ON' : '👥 2 Squadre: OFF';
+    this.classList.toggle('active', twoTeams);
+    renderScoreboard();
+  });
+
+  document.getElementById('lapModeBtn').addEventListener('click', function () {
+    lapMode = !lapMode;
+    this.textContent = lapMode ? '🏁 Giri da 10' : '♾️ Flusso Continuo';
+    renderScoreboard();
+  });
+
+  document.getElementById('hintBtn').addEventListener('click', function () {
+    showHints = !showHints;
+    this.textContent = showHints ? '🇮🇹 Aiuto ON' : '🇮🇹 Aiuto OFF';
+    this.classList.toggle('active', showHints);
+    document.querySelectorAll('.it-hint').forEach(el => el.classList.toggle('hidden', !showHints));
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', function () {
+    window.soundEnabled = !window.soundEnabled;
+    this.textContent = window.soundEnabled ? '🔊 Audio ON' : '🔇 Audio OFF';
+    this.classList.toggle('active', window.soundEnabled);
+    if (typeof window.setSpeechEnabled === 'function') window.setSpeechEnabled(window.soundEnabled);
+    if (!window.soundEnabled && typeof window.stopSpeech === 'function') window.stopSpeech();
+  });
+
+  const rulesPanel = document.getElementById('rulesPanel');
+  document.getElementById('helpBtn').addEventListener('click', () => rulesPanel.classList.toggle('hidden'));
+  document.getElementById('closeRulesBtn').addEventListener('click', () => rulesPanel.classList.add('hidden'));
+
+  document.getElementById('skipBtn').addEventListener('click', loadQuestion);
+
+  document.querySelectorAll('.pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(x => x.classList.remove('on'));
+      p.classList.add('on');
+      activeCat = p.dataset.cat;
+      loadQuestion();
+    });
+  });
+
+  document.getElementById('nextLapBtn').addEventListener('click', () => {
+    lapNumber++;
+    questionInLap = 0;
+    document.getElementById('lapModal').classList.add('hidden');
+    document.getElementById('gameStage').classList.remove('hidden');
+    loadQuestion();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    scoreSolo = 0; scoreA = 0; scoreB = 0; streak = 0;
+    lapNumber = 1; questionInLap = 0; totalPlayed = 0; currentTurn = 'A';
+    document.getElementById('lapModal').classList.add('hidden');
+    document.getElementById('gameStage').classList.remove('hidden');
+    loadQuestion();
+  });
+
+  window.addEventListener('DOMContentLoaded', loadQuestion);
+</script>
+</body>
+</html>
