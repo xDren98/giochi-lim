@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>👩‍⚕️ Jobs &amp; Workplaces! — Sfida Infinita • Classe 5ª</title>
+<script src="educational-speech.js?v=3.0"></script>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --violet: #7c3aed;
+    --green: #16a34a;
+    --red: #dc2626;
+    --amber: #d97706;
+    --team-a: #e11d48;
+    --team-b: #0284c7;
+    --slate: #0f172a;
+    --muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #fef3c7 100%);
+    min-height: 100vh;
+    color: var(--slate);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 16px 36px;
+    overflow-x: hidden;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1060px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* HEADER */
+  header {
+    background: rgba(255, 255, 255, 0.96);
+    border: 4px solid #ffffff;
+    border-radius: 24px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .h-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .inf-pill {
+    font-size: 0.78rem;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 2px solid #93c5fd;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+
+  .sub {
+    margin: 2px 0 0;
+    font-size: clamp(0.82rem, 1.4vw, 0.96rem);
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--slate);
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:active { transform: scale(0.95); }
+  .btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+
+  .btn-home {
+    background: #fff3e0;
+    border-color: #fb923c;
+    color: #c2410c;
+  }
+  .btn-home:hover { background: #ffedd5; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+
+  /* SCOREBOARD */
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-box.turn-a { border-color: var(--team-a); background: #fff1f2; box-shadow: 0 4px 14px rgba(225, 29, 72, 0.18); transform: scale(1.02); }
+  .stat-box.turn-b { border-color: var(--team-b); background: #f0f9ff; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18); transform: scale(1.02); }
+
+  .stat-label { font-size: 0.82rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .stat-val { font-size: 1.6rem; font-weight: 900; color: var(--primary-dark); }
+
+  .team-adj { display: flex; align-items: center; gap: 5px; }
+  .mini-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-btn:active { transform: scale(0.9); }
+
+  /* FILTER PILLS */
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pill:hover { border-color: var(--violet); }
+  .pill.on { background: var(--violet); color: #ffffff; border-color: #5b21b6; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25); }
+
+  /* GLOSSARY DRAWER */
+  .glossary-panel {
+    background: #ffffff;
+    border: 4px solid #93c5fd;
+    border-radius: 24px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 10px;
+  }
+
+  .job-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s, background 0.14s;
+  }
+  .job-card:hover { transform: translateY(-2px); border-color: var(--primary); background: #eff6ff; }
+  .job-card:active { transform: scale(0.96); }
+  .job-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.8rem; }
+  .job-en { font-size: 1.05rem; font-weight: 900; color: var(--primary-dark); }
+  .job-it { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+  .job-place { font-size: 0.84rem; font-weight: 800; color: #0f766e; background: #ccfbf1; padding: 3px 8px; border-radius: 8px; width: fit-content; margin-top: 2px; }
+
+  /* STAGE */
+  .stage {
+    background: #ffffff;
+    border: 5px solid #ffffff;
+    border-radius: 28px;
+    padding: clamp(18px, 3vw, 26px);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 400px;
+  }
+
+  .stage-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+  }
+
+  .type-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 2px solid #93c5fd;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .turn-badge {
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+  .turn-badge.a { background: #ffe4e6; color: #be123c; }
+  .turn-badge.b { background: #e0f2fe; color: #0369a1; }
+  .turn-badge.solo { background: #fef3c7; color: #92400e; }
+
+  .prompt-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 3px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .q-emoji { font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1.1; }
+
+  .q-main {
+    font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+    font-weight: 900;
+    color: var(--slate);
+    line-height: 1.35;
+  }
+
+  .listen-pill {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #92400e;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .listen-pill:active { transform: scale(0.95); }
+
+  .it-hint {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #475569;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .opt-btn {
+    background: #eff6ff;
+    border: 3px solid #93c5fd;
+    border-bottom-width: 6px;
+    color: #1e3a8a;
+    border-radius: 20px;
+    padding: 16px 18px;
+    font-family: inherit;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.14s, background 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    min-height: 92px;
+  }
+  .opt-btn:hover:not(:disabled) { background: #dbeafe; transform: translateY(-2px); }
+  .opt-btn:active:not(:disabled) { transform: scale(0.97); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct { background: #16a34a !important; border-color: #14532d !important; color: #ffffff !important; }
+  .opt-btn.wrong { background: #dc2626 !important; border-color: #7f1d1d !important; color: #ffffff !important; animation: shake 0.35s ease; }
+
+  .opt-emoji { font-size: 2rem; }
+
+  /* WORD ORDER BUILDER */
+  .drop-zone {
+    min-height: 70px;
+    border: 3px dashed var(--primary);
+    border-radius: 18px;
+    padding: 12px;
+    background: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+  .drop-zone.correct { border-color: #16a34a; background: #f0fdf4; border-style: solid; }
+  .drop-zone.wrong { border-color: #dc2626; background: #fef2f2; animation: shake 0.35s ease; }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .w-chip {
+    padding: 11px 17px;
+    border-radius: 14px;
+    border: 3px solid #60a5fa;
+    border-bottom-width: 5px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  }
+  .w-chip.placed { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+  .w-chip:active { transform: scale(0.94); }
+
+  /* FEEDBACK */
+  .feedback-banner {
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .feedback-banner.ok { background: #dcfce7; color: #14532d; border: 3px solid #22c55e; }
+  .feedback-banner.err { background: #fee2e2; color: #7f1d1d; border: 3px solid #ef4444; }
+
+  /* LAP MODAL */
+  .round-modal {
+    background: linear-gradient(135deg, #fef3c7, #dbeafe);
+    border: 5px solid var(--primary);
+    border-radius: 26px;
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+  }
+
+  .hidden { display: none !important; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+  }
+
+  @media (max-width: 640px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <header>
+    <div class="h-top">
+      <div class="brand">
+        <a href="../index.html" class="btn btn-home" title="Torna all'Hub Giochi">🏠 Menu Giochi</a>
+        <div>
+          <h1><span>👩‍⚕️ Jobs &amp; Workplaces!</span> <span class="inf-pill">♾️ Sfide Infinite</span></h1>
+          <p class="sub">Classe 5ª • Professioni, Luoghi di Lavoro &amp; Present Simple • Giri Infiniti per la LIM</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="modePlayersBtn" class="btn" type="button">👥 2 Squadre: OFF</button>
+        <button id="lapModeBtn" class="btn" type="button">🏁 Giri da 10</button>
+        <button id="hintBtn" class="btn active" type="button">🇮🇹 Aiuto ON</button>
+        <button id="soundBtn" class="btn active" type="button">🔊 Audio ON</button>
+        <button id="glossaryBtn" class="btn" type="button">📖 Glossario Lavori</button>
+        <button id="resetBtn" class="btn" type="button">🔄 Azzera</button>
+      </div>
+    </div>
+
+    <!-- SCOREBOARD -->
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <!-- CHALLENGE PILLS -->
+    <div class="mode-bar">
+      <span style="font-size:0.85rem; font-weight:800; color:var(--muted);">Sfide:</span>
+      <button class="pill on" data-cat="all" type="button">🎲 Tutto Misto (Infinito)</button>
+      <button class="pill" data-cat="whoami" type="button">🕵️ Chi sono? (Who am I?)</button>
+      <button class="pill" data-cat="where" type="button">📍 Dove lavora? (Workplace)</button>
+      <button class="pill" data-cat="listen" type="button">👂 Ascolta e Indovina</button>
+      <button class="pill" data-cat="builder" type="button">🧱 Costruisci la Frase</button>
+      <button class="pill" data-cat="vocab" type="button">🇮🇹➡️🇬🇧 Parole &amp; Luoghi</button>
+    </div>
+  </header>
+
+  <!-- GLOSSARY DRAWER -->
+  <section id="glossaryPanel" class="glossary-panel hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong style="font-size:1.15rem; color:var(--primary-dark);">📖 16 Professioni &amp; Luoghi di Lavoro — Tocca una card per ascoltare!</strong>
+      <button id="closeGlossaryBtn" class="btn" type="button" style="padding:5px 12px;">Chiudi ✖</button>
+    </div>
+    <div id="glossaryGrid" class="glossary-grid"></div>
+  </section>
+
+  <!-- GAME STAGE -->
+  <main class="stage" id="gameStage">
+    <div class="stage-top">
+      <span id="typeBadge" class="type-badge">🕵️ Who am I?</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="roundBadge" style="font-size:0.9rem; font-weight:800; color:var(--muted);">Giro 1 · Sfida 1/10</span>
+        <span id="turnBadge" class="turn-badge solo">Sfida Singola</span>
+        <button id="skipBtn" class="btn" type="button" style="padding:5px 11px; font-size:0.84rem;">⏭️ Salta</button>
+      </div>
+    </div>
+
+    <div id="questionArea"></div>
+    <div id="feedbackArea" class="hidden"></div>
+  </main>
+
+  <!-- END OF LAP CELEBRATION -->
+  <section id="lapModal" class="round-modal hidden">
+    <div style="font-size:3.4rem;">🏆👩‍⚕️🚒</div>
+    <h2 id="lapTitle" style="margin:0; font-size:1.85rem; color:var(--primary-dark);">Giro 1 Completato!</h2>
+    <p id="lapSubtitle" style="margin:0; font-size:1.1rem; font-weight:700; color:var(--slate);"></p>
+    <button id="nextLapBtn" class="btn btn-primary" type="button" style="font-size:1.15rem; padding:13px 26px;">
+      🚀 Inizia il prossimo Giro! (Infinito ♾️)
+    </button>
+  </section>
+</div>
+
+<script>
+  // ==================== SOUND, SPEECH & CONFETTI ====================
+  window.soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!window.soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      if (type === 'ok') {
+        [523.25, 659.25, 783.99].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.26);
+        });
+      } else {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+    } catch (e) {}
+  }
+
+  function say(text) {
+    if (window.soundEnabled && typeof window.speakEnglish === 'function') {
+      window.speakEnglish(text);
+    }
+  }
+
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cctx = confettiCanvas.getContext('2d');
+  let particles = [];
+  let animId = null;
+
+  function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeConfetti);
+  resizeConfetti();
+
+  function launchConfetti(colors) {
+    const palette = colors || ['#2563eb', '#16a34a', '#7c3aed', '#f59e0b', '#ec4899'];
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 12 - 3,
+        size: Math.random() * 8 + 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      });
+    }
+    if (!animId) tickConfetti();
+  }
+
+  function tickConfetti() {
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.42;
+      p.rot += p.vrot;
+      p.life -= 0.016;
+      cctx.save();
+      cctx.globalAlpha = Math.max(0, p.life);
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.fillStyle = p.color;
+      cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      cctx.restore();
+    });
+    particles = particles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
+    animId = particles.length ? requestAnimationFrame(tickConfetti) : null;
+  }
+
+  // ==================== CURRICULUM DATA (GRADE 5: JOBS & WORKPLACES) ====================
+  const JOBS = [
+    { id: 'doctor',         job: 'doctor',         article: 'a doctor',         itJob: 'dottore / dottoressa',   emoji: '👩‍⚕️', place: 'hospital',       prepPlace: 'in a hospital',       itPlace: 'ospedale',           placeEmoji: '🏥', clue: 'I wear a white coat and help sick people get better.',                 clueIt: 'Aiuto le persone malate a guarire.',                   action3s: 'helps sick people' },
+    { id: 'nurse',          job: 'nurse',          article: 'a nurse',          itJob: 'infermiere / a',         emoji: '🩺',    place: 'hospital',       prepPlace: 'in a hospital',       itPlace: 'ospedale',           placeEmoji: '🏥', clue: 'I look after patients in a hospital and give medicine.',             clueIt: 'Mi prendo cura dei pazienti in ospedale.',             action3s: 'looks after patients' },
+    { id: 'teacher',        job: 'teacher',        article: 'a teacher',        itJob: 'insegnante',             emoji: '👩‍🏫', place: 'school',         prepPlace: 'in a school',         itPlace: 'scuola',             placeEmoji: '🏫', clue: 'I teach English, Maths and Science to children.',                    clueIt: 'Insegno ai bambini a scuola.',                         action3s: 'teaches children' },
+    { id: 'chef',           job: 'chef',           article: 'a chef',           itJob: 'cuoco / chef',           emoji: '👨‍🍳', place: 'restaurant',     prepPlace: 'in a restaurant',     itPlace: 'ristorante',         placeEmoji: '🍽️', clue: 'I cook delicious food in a big kitchen.',                            clueIt: 'Cucino piatti buonissimi in cucina.',                  action3s: 'cooks delicious food' },
+    { id: 'waiter',         job: 'waiter',         article: 'a waiter',         itJob: 'cameriere',              emoji: '🤵',    place: 'restaurant',     prepPlace: 'in a restaurant',     itPlace: 'ristorante',         placeEmoji: '🥤', clue: 'I bring food and drinks to people at their tables.',                 clueIt: 'Porto cibo e bevande ai tavoli.',                      action3s: 'serves food and drinks' },
+    { id: 'police_officer', job: 'police officer', article: 'a police officer', itJob: 'poliziotto / a',         emoji: '👮',    place: 'police station', prepPlace: 'in a police station', itPlace: 'stazione di polizia', placeEmoji: '🚓', clue: 'I wear a uniform and keep people and the city safe.',                clueIt: 'Proteggo la città e le persone.',                      action3s: 'keeps the city safe' },
+    { id: 'firefighter',    job: 'firefighter',    article: 'a firefighter',    itJob: 'vigile del fuoco',       emoji: '👩‍🚒', place: 'fire station',   prepPlace: 'in a fire station',   itPlace: 'caserma dei pompieri', placeEmoji: '🚒', clue: 'I drive a red truck and put out big fires.',                         clueIt: 'Guido un camion rosso e spengo gli incendi.',          action3s: 'puts out fires' },
+    { id: 'farmer',         job: 'farmer',         article: 'a farmer',         itJob: 'contadino / fattore',    emoji: '👨‍🌾', place: 'farm',           prepPlace: 'on a farm',           itPlace: 'fattoria',           placeEmoji: '🚜', clue: 'I grow vegetables and look after cows, pigs and sheep.',             clueIt: 'Coltivo verdure e curo gli animali.',                  action3s: 'looks after farm animals' },
+    { id: 'vet',            job: 'vet',            article: 'a vet',            itJob: 'veterinario / a',        emoji: '🐾',    place: 'vet clinic',     prepPlace: 'in a vet clinic',     itPlace: 'clinica veterinaria', placeEmoji: '🐶', clue: 'I am an animal doctor! I help sick dogs and cats.',                  clueIt: 'Curo gli animali malati.',                             action3s: 'helps sick animals' },
+    { id: 'pilot',          job: 'pilot',          article: 'a pilot',          itJob: 'pilota',                 emoji: '👩‍✈️', place: 'airport',        prepPlace: 'at an airport',       itPlace: 'aeroporto',          placeEmoji: '✈️', clue: 'I fly planes in the sky to different countries.',                    clueIt: 'Guido gli aerei nel cielo.',                           action3s: 'flies planes' },
+    { id: 'shop_assistant', job: 'shop assistant', article: 'a shop assistant', itJob: 'commesso / a',           emoji: '🛍️',   place: 'shop',           prepPlace: 'in a shop',           itPlace: 'negozio',            placeEmoji: '🛒', clue: 'I help customers and sell clothes or toys.',                         clueIt: 'Aiuto i clienti e vendo prodotti.',                    action3s: 'helps customers' },
+    { id: 'baker',          job: 'baker',          article: 'a baker',          itJob: 'fornaio / panettiere',   emoji: '🥐',    place: 'bakery',         prepPlace: 'in a bakery',         itPlace: 'panetteria',         placeEmoji: '🍞', clue: 'I wake up early to bake fresh bread, biscuits and cakes.',           clueIt: 'Preparo pane fresco, biscotti e torte.',               action3s: 'bakes fresh bread' },
+    { id: 'postman',        job: 'postman',        article: 'a postman',        itJob: 'postino',                emoji: '📮',    place: 'post office',    prepPlace: 'in a post office',    itPlace: 'ufficio postale',    placeEmoji: '✉️', clue: 'I carry a bag and deliver letters and parcels to houses.',           clueIt: 'Consegno lettere e pacchi alle case.',                 action3s: 'delivers letters' },
+    { id: 'mechanic',       job: 'mechanic',       article: 'a mechanic',       itJob: 'meccanico',              emoji: '👨‍🔧', place: 'garage',         prepPlace: 'in a garage',         itPlace: 'officina',           placeEmoji: '🔧', clue: 'I check engines and fix broken cars and motorbikes.',                clueIt: 'Riparo auto e moto rotte.',                           action3s: 'fixes cars' },
+    { id: 'dentist',        job: 'dentist',        article: 'a dentist',        itJob: 'dentista',               emoji: '🦷',    place: 'dental clinic',  prepPlace: 'in a dental clinic',  itPlace: 'studio dentistico',  placeEmoji: '🪥', clue: 'I check your teeth and keep your smile healthy!',                    clueIt: 'Controllo i denti e curo il sorriso.',                 action3s: 'checks your teeth' },
+    { id: 'astronaut',      job: 'astronaut',      article: 'an astronaut',     itJob: 'astronauta',             emoji: '👩‍🚀', place: 'space station',  prepPlace: 'in a space station',  itPlace: 'stazione spaziale',  placeEmoji: '🚀', clue: 'I travel in a rocket and explore space and the Moon!',               clueIt: 'Viaggio su un razzo nello spazio.',                    action3s: 'explores space' }
+  ];
+
+  // ==================== HELPERS ====================
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  const decks = {};
+  function nextJob(deck = 'main') {
+    if (!decks[deck] || decks[deck].length === 0) {
+      decks[deck] = shuffle(JOBS);
+    }
+    return decks[deck].pop();
+  }
+
+  function uniquePlaceDistractors(target, count = 3) {
+    const seen = new Set([target.prepPlace]);
+    const out = [];
+    for (const item of shuffle(JOBS)) {
+      if (!seen.has(item.prepPlace)) {
+        seen.add(item.prepPlace);
+        out.push(item);
+        if (out.length === count) break;
+      }
+    }
+    return out;
+  }
+
+  // ==================== GENERATORS (5 CHALLENGE TYPES) ====================
+  function genWhoAmIQuestion() {
+    const target = nextJob('whoami');
+    const distractors = shuffle(JOBS.filter(j => j.id !== target.id)).slice(0, 3);
+    const options = shuffle([target, ...distractors]).map(j => ({
+      label: j.article,
+      emoji: j.emoji,
+      isCorrect: j.id === target.id
+    }));
+    return {
+      cat: 'whoami',
+      badge: '🕵️ Who am I? (Indovina il Lavoro)',
+      emoji: target.placeEmoji,
+      prompt: `"${target.clue}"<br><span style="color:var(--primary-dark);">Who am I?</span>`,
+      it: `🇮🇹 ${target.clueIt}`,
+      spokenPrompt: `${target.clue} Who am I?`,
+      spokenAnswer: `I am ${target.article}!`,
+      options,
+      correctLabel: target.article,
+      explain: `<strong>${capFirst(target.article)}</strong> (${target.itJob}) works ${target.prepPlace}!`
+    };
+  }
+
+  function genWhereQuestion() {
+    const target = nextJob('where');
+    const distractors = uniquePlaceDistractors(target, 3);
+    const options = shuffle([target, ...distractors]).map(j => ({
+      label: j.prepPlace,
+      emoji: j.placeEmoji,
+      isCorrect: j.prepPlace === target.prepPlace
+    }));
+    const qText = `Where does ${target.article} work?`;
+    return {
+      cat: 'where',
+      badge: '📍 Where do they work? (Luogo di Lavoro)',
+      emoji: target.emoji,
+      prompt: qText,
+      it: `🇮🇹 Dove lavora un/una ${target.itJob}?`,
+      spokenPrompt: qText,
+      spokenAnswer: `${capFirst(target.article)} works ${target.prepPlace}!`,
+      options,
+      correctLabel: target.prepPlace,
+      explain: `<strong>${capFirst(target.article)}</strong> works <strong>${target.prepPlace}</strong> (${target.itPlace})!`
+    };
+  }
+
+  function genListenQuestion() {
+    const target = nextJob('listen');
+    const distractors = shuffle(JOBS.filter(j => j.id !== target.id)).slice(0, 3);
+    const options = shuffle([target, ...distractors]).map(j => ({
+      label: j.article,
+      emoji: j.emoji,
+      isCorrect: j.id === target.id
+    }));
+    const sentence = `This person works ${target.prepPlace} and ${target.action3s}!`;
+    return {
+      cat: 'listen',
+      badge: '👂 Ascolta e Indovina il Mestiere',
+      emoji: '🎧',
+      prompt: 'Ascolta la descrizione in inglese e tocca il lavoro giusto!',
+      it: `🇮🇹 Lavora in/a: ${target.itPlace}`,
+      spokenPrompt: sentence,
+      spokenAnswer: `Yes! It is ${target.article}!`,
+      options,
+      correctLabel: target.article,
+      explain: `"${sentence}" ➜ <strong>${target.article}</strong> (${target.itJob})!`
+    };
+  }
+
+  function genBuilderQuestion() {
+    const target = nextJob('builder');
+    const type = pick(['works', 'does', 'question']);
+    let tokens = [];
+    let it = '';
+    let explain = '';
+
+    if (type === 'works') {
+      const artWord = target.article.split(' ')[0]; // a / an
+      const jobWords = target.job.split(' ');
+      const placeParts = target.prepPlace.split(' '); // e.g. ['in', 'a', 'hospital'] or ['at', 'an', 'airport']
+      tokens = [capFirst(artWord), ...jobWords, 'works', `${placeParts[0]} ${placeParts[1]}`, placeParts.slice(2).join(' ') + '.'];
+      it = `🇮🇹 Un/Una ${target.itJob} lavora in/a: ${target.itPlace}.`;
+      explain = `Ricorda la -s alla 3ª persona: works ${target.prepPlace}!`;
+    } else if (type === 'does') {
+      const artWord = target.article.split(' ')[0];
+      const jobWords = target.job.split(' ');
+      const actWords = target.action3s.split(' ');
+      tokens = [capFirst(artWord), ...jobWords, actWords[0], actWords.slice(1).join(' ') + '.'];
+      it = `🇮🇹 ${target.clueIt}`;
+      explain = `Present Simple 3ª persona: ${capFirst(target.article)} ${target.action3s}.`;
+    } else {
+      const artWord = target.article.split(' ')[0];
+      const jobWords = target.job.split(' ');
+      tokens = ['Where', 'does', artWord, ...jobWords, 'work?'];
+      it = `🇮🇹 Dove lavora un/una ${target.itJob}?`;
+      explain = `Domanda: Where + does + soggetto + work (forma base)!`;
+    }
+
+    const answer = tokens.join(' ');
+    let shuffled = shuffle(tokens);
+    if (shuffled.join(' ') === answer && tokens.length > 1) shuffled = shuffle(tokens);
+
+    return {
+      cat: 'builder',
+      badge: '🧱 Costruisci la Frase (+2 punti)',
+      emoji: `${target.emoji}${target.placeEmoji}`,
+      it,
+      tokens,
+      shuffled: shuffled.map((t, i) => ({ id: i, text: t })),
+      answer,
+      explain
+    };
+  }
+
+  function genVocabQuestion() {
+    const target = nextJob('vocab');
+    const askPlace = Math.random() < 0.5;
+    if (askPlace) {
+      const distractors = uniquePlaceDistractors(target, 3);
+      const options = shuffle([target, ...distractors]).map(j => ({
+        label: j.place,
+        emoji: j.placeEmoji,
+        isCorrect: j.place === target.place
+      }));
+      return {
+        cat: 'vocab',
+        badge: '🇮🇹➡️🇬🇧 Trova il Luogo di Lavoro',
+        emoji: target.placeEmoji,
+        prompt: `Come si dice "<span style="color:var(--primary-dark);">${target.itPlace.toUpperCase()}</span>" in inglese?`,
+        it: `🇮🇹 Luogo dove lavora: ${target.itJob}`,
+        spokenPrompt: target.place,
+        spokenAnswer: target.place,
+        options,
+        correctLabel: target.place,
+        explain: `${capFirst(target.itPlace)} = <strong>${target.place}</strong> (${target.prepPlace})!`
+      };
+    } else {
+      const distractors = shuffle(JOBS.filter(j => j.id !== target.id)).slice(0, 3);
+      const options = shuffle([target, ...distractors]).map(j => ({
+        label: j.job,
+        emoji: j.emoji,
+        isCorrect: j.id === target.id
+      }));
+      return {
+        cat: 'vocab',
+        badge: '🇮🇹➡️🇬🇧 Trova la Professione',
+        emoji: target.emoji,
+        prompt: `Come si dice "<span style="color:var(--primary-dark);">${target.itJob.toUpperCase()}</span>" in inglese?`,
+        it: `🇮🇹 Lavora in/a: ${target.itPlace}`,
+        spokenPrompt: target.job,
+        spokenAnswer: target.job,
+        options,
+        correctLabel: target.job,
+        explain: `${capFirst(target.itJob)} = <strong>${target.job}</strong>!`
+      };
+    }
+  }
+
+  // ==================== BUILD GLOSSARY ====================
+  (function buildGlossary() {
+    const grid = document.getElementById('glossaryGrid');
+    JOBS.forEach(j => {
+      const card = document.createElement('div');
+      card.className = 'job-card';
+      card.innerHTML = `
+        <div class="job-card-top">
+          <span>${j.emoji}</span>
+          <span style="font-size:0.85rem; color:var(--primary-dark); font-weight:800;">🔊</span>
+        </div>
+        <div class="job-en">${j.job}</div>
+        <div class="job-it">${j.itJob}</div>
+        <div class="job-place">${j.placeEmoji} ${j.place}</div>
+      `;
+      card.onclick = () => {
+        playTone('ok');
+        say(`${capFirst(j.article)} works ${j.prepPlace}.`);
+      };
+      grid.appendChild(card);
+    });
+  })();
+
+  // ==================== GAME STATE & ENGINE ====================
+  let twoTeams = false;
+  let lapMode = true;
+  let activeCat = 'all';
+  let currentTurn = 'A';
+  let scoreSolo = 0;
+  let scoreA = 0;
+  let scoreB = 0;
+  let streak = 0;
+  let lapNumber = 1;
+  let questionInLap = 0;
+  let totalPlayed = 0;
+  let showHints = true;
+  let currentQ = null;
+  let locked = false;
+
+  function adjustTeam(team, delta) {
+    if (team === 'A') scoreA = Math.max(0, scoreA + delta);
+    else scoreB = Math.max(0, scoreB + delta);
+    renderScoreboard();
+  }
+
+  function renderScoreboard() {
+    const sb = document.getElementById('scoreboard');
+    if (!twoTeams) {
+      sb.innerHTML = `
+        <div class="stat-box turn-b" style="border-color:var(--primary); background:#eff6ff;">
+          <div><div class="stat-label">⭐ Punti Totali</div><div class="stat-val">${scoreSolo}</div></div>
+          <div style="font-size:1.8rem;">🏆</div>
+        </div>
+        <div class="stat-box">
+          <div><div class="stat-label">🔥 Serie</div><div class="stat-val">${streak}</div></div>
+          <div style="font-size:1.8rem;">⚡</div>
+        </div>
+        <div class="stat-box">
+          <div><div class="stat-label">♾️ Sfide giocate</div><div class="stat-val">${totalPlayed}</div></div>
+          <div style="font-size:1.8rem;">💼</div>
+        </div>
+      `;
+    } else {
+      sb.innerHTML = `
+        <div class="stat-box ${currentTurn === 'A' ? 'turn-a' : ''}">
+          <div>
+            <div class="stat-label">🔴 Team A ${currentTurn === 'A' ? '(Tocca!)' : ''}</div>
+            <div class="stat-val" style="color:#e11d48;">${scoreA}</div>
+          </div>
+          <div class="team-adj">
+            <button class="mini-btn" type="button" onclick="adjustTeam('A', -1)">-</button>
+            <button class="mini-btn" type="button" onclick="adjustTeam('A', 1)">+</button>
+          </div>
+        </div>
+        <div class="stat-box ${currentTurn === 'B' ? 'turn-b' : ''}">
+          <div>
+            <div class="stat-label">🔵 Team B ${currentTurn === 'B' ? '(Tocca!)' : ''}</div>
+            <div class="stat-val" style="color:#0284c7;">${scoreB}</div>
+          </div>
+          <div class="team-adj">
+            <button class="mini-btn" type="button" onclick="adjustTeam('B', -1)">-</button>
+            <button class="mini-btn" type="button" onclick="adjustTeam('B', 1)">+</button>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div><div class="stat-label">♾️ Sfide giocate</div><div class="stat-val">${totalPlayed}</div></div>
+          <div style="font-size:1.8rem;">💼</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('roundBadge').textContent = lapMode
+      ? `Giro ${lapNumber} · Sfida ${questionInLap + 1}/10`
+      : `Modalità Infinita · Sfida #${totalPlayed + 1}`;
+
+    const tb = document.getElementById('turnBadge');
+    if (!twoTeams) {
+      tb.className = 'turn-badge solo';
+      tb.textContent = streak >= 3 ? `🔥 Super Serie x${streak}!` : 'Sfida Singola';
+    } else {
+      tb.className = 'turn-badge ' + (currentTurn === 'A' ? 'a' : 'b');
+      tb.textContent = currentTurn === 'A' ? '🔴 Turno Team A' : '🔵 Turno Team B';
+    }
+  }
+
+  function addPoint(pts = 1) {
+    if (!twoTeams) {
+      scoreSolo += pts;
+      streak++;
+    } else {
+      if (currentTurn === 'A') scoreA += pts;
+      else scoreB += pts;
+    }
+  }
+
+  function recordMiss() {
+    if (!twoTeams) streak = 0;
+  }
+
+  function pickNextQuestion() {
+    let cat = activeCat;
+    if (cat === 'all') {
+      cat = pick(['whoami', 'where', 'listen', 'builder', 'vocab']);
+    }
+    if (cat === 'whoami') return genWhoAmIQuestion();
+    if (cat === 'where') return genWhereQuestion();
+    if (cat === 'listen') return genListenQuestion();
+    if (cat === 'builder') return genBuilderQuestion();
+    return genVocabQuestion();
+  }
+
+  function showFeedback(isOk, htmlText, replayPhrase) {
+    const fb = document.getElementById('feedbackArea');
+    fb.className = 'feedback-banner ' + (isOk ? 'ok' : 'err');
+    fb.innerHTML = `
+      <div>${isOk ? '🎉 ' : '❌ '}${htmlText}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${replayPhrase ? `<button id="fbSpeakBtn" class="btn" type="button">🔊 Ascolta</button>` : ''}
+        <button id="nextQBtn" class="btn btn-primary" type="button">Prossima sfida ➡️</button>
+      </div>
+    `;
+    fb.classList.remove('hidden');
+    if (replayPhrase) {
+      document.getElementById('fbSpeakBtn').addEventListener('click', () => say(replayPhrase));
+    }
+    document.getElementById('nextQBtn').addEventListener('click', advanceTurn);
+  }
+
+  function advanceTurn() {
+    totalPlayed++;
+    questionInLap++;
+    if (twoTeams) currentTurn = currentTurn === 'A' ? 'B' : 'A';
+
+    if (lapMode && questionInLap >= 10) {
+      document.getElementById('gameStage').classList.add('hidden');
+      const modal = document.getElementById('lapModal');
+      document.getElementById('lapTitle').textContent = `🎉 Giro ${lapNumber} Completato!`;
+      document.getElementById('lapSubtitle').textContent = twoTeams
+        ? `Punteggio — 🔴 Team A: ${scoreA}  |  🔵 Team B: ${scoreB}`
+        : `Hai accumulato ${scoreSolo} punti finora! Pronto per un altro giro infinito?`;
+      modal.classList.remove('hidden');
+      launchConfetti();
+      renderScoreboard();
+      return;
+    }
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    locked = false;
+    currentQ = pickNextQuestion();
+    document.getElementById('feedbackArea').className = 'hidden';
+    document.getElementById('feedbackArea').innerHTML = '';
+    document.getElementById('typeBadge').textContent = currentQ.badge;
+    renderScoreboard();
+
+    const area = document.getElementById('questionArea');
+    area.innerHTML = '';
+
+    // BUILDER
+    if (currentQ.cat === 'builder') {
+      const card = document.createElement('div');
+      card.className = 'prompt-card';
+      card.innerHTML = `
+        <div class="q-emoji">${currentQ.emoji}</div>
+        <div class="q-main" style="font-size:clamp(1.1rem,2vw,1.4rem);">Tocca le tessere nell'ordine giusto!</div>
+        <div class="it-hint ${showHints ? '' : 'hidden'}">${currentQ.it}</div>
+      `;
+      area.appendChild(card);
+
+      const drop = document.createElement('div');
+      drop.className = 'drop-zone';
+      drop.style.marginTop = '12px';
+      const bank = document.createElement('div');
+      bank.className = 'word-bank';
+
+      const selected = [];
+      const available = currentQ.shuffled.slice();
+
+      function renderBuilder() {
+        drop.innerHTML = '';
+        if (!selected.length) {
+          drop.innerHTML = '<span style="color:#64748b; font-weight:700;">Tocca le parole qui sotto...</span>';
+        } else {
+          selected.forEach((tok, idx) => {
+            const c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'w-chip placed';
+            c.textContent = tok.text;
+            c.onclick = () => {
+              if (locked) return;
+              selected.splice(idx, 1);
+              available.push(tok);
+              renderBuilder();
+            };
+            drop.appendChild(c);
+          });
+        }
+        bank.innerHTML = '';
+        available.forEach((tok, idx) => {
+          const c = document.createElement('button');
+          c.type = 'button';
+          c.className = 'w-chip';
+          c.textContent = tok.text;
+          c.onclick = () => {
+            if (locked) return;
+            available.splice(idx, 1);
+            selected.push(tok);
+            renderBuilder();
+          };
+          bank.appendChild(c);
+        });
+      }
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap;';
+      const clearB = document.createElement('button');
+      clearB.type = 'button';
+      clearB.className = 'btn';
+      clearB.textContent = '🔄 Svuota';
+      clearB.onclick = () => {
+        if (locked) return;
+        selected.length = 0;
+        available.length = 0;
+        currentQ.shuffled.forEach(x => available.push(x));
+        renderBuilder();
+      };
+
+      const checkB = document.createElement('button');
+      checkB.type = 'button';
+      checkB.className = 'btn btn-primary';
+      checkB.textContent = '✅ Controlla (+2 punti)';
+      checkB.onclick = () => {
+        if (locked) return;
+        if (selected.length < currentQ.shuffled.length) {
+          drop.classList.add('wrong');
+          setTimeout(() => drop.classList.remove('wrong'), 380);
+          return;
+        }
+        locked = true;
+        const built = selected.map(t => t.text).join(' ');
+        actions.classList.add('hidden');
+        if (built === currentQ.answer) {
+          drop.classList.add('correct');
+          playTone('ok');
+          addPoint(2);
+          launchConfetti();
+          renderScoreboard();
+          say(currentQ.answer);
+          showFeedback(true, `Perfetto (+2 punti)! <em>${currentQ.answer}</em> — ${currentQ.explain}`, currentQ.answer);
+        } else {
+          drop.classList.add('wrong');
+          playTone('err');
+          recordMiss();
+          renderScoreboard();
+          say(currentQ.answer);
+          showFeedback(false, `Ordine corretto: <strong>${currentQ.answer}</strong>`, currentQ.answer);
+        }
+      };
+
+      actions.appendChild(clearB);
+      actions.appendChild(checkB);
+      area.appendChild(drop);
+      area.appendChild(bank);
+      area.appendChild(actions);
+      renderBuilder();
+      return;
+    }
+
+    // MULTIPLE CHOICE (whoami, where, listen, vocab)
+    const card = document.createElement('div');
+    card.className = 'prompt-card';
+    card.innerHTML = `
+      <div class="q-emoji">${currentQ.emoji}</div>
+      <div class="q-main">${currentQ.prompt}</div>
+      <button id="listenQBtn" class="listen-pill" type="button">🔊 Ascolta in inglese</button>
+      <div class="it-hint ${showHints ? '' : 'hidden'}">${currentQ.it}</div>
+    `;
+    area.appendChild(card);
+
+    document.getElementById('listenQBtn').addEventListener('click', () => say(currentQ.spokenPrompt));
+    if (currentQ.cat === 'listen' || currentQ.cat === 'where') {
+      say(currentQ.spokenPrompt);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'options-grid';
+    grid.style.marginTop = '14px';
+
+    currentQ.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-emoji">${opt.emoji}</span><span>${opt.label}</span>`;
+      btn.onclick = () => {
+        if (locked) return;
+        locked = true;
+        grid.querySelectorAll('.opt-btn').forEach((b, i) => {
+          b.disabled = true;
+          if (currentQ.options[i].isCorrect) b.classList.add('correct');
+        });
+        if (opt.isCorrect) {
+          playTone('ok');
+          addPoint(1);
+          launchConfetti();
+          renderScoreboard();
+          say(currentQ.spokenAnswer);
+          showFeedback(true, `Bravissimo! ${currentQ.explain}`, currentQ.spokenAnswer);
+        } else {
+          btn.classList.add('wrong');
+          playTone('err');
+          recordMiss();
+          renderScoreboard();
+          say(currentQ.spokenAnswer);
+          showFeedback(false, `Era: <strong>${currentQ.correctLabel}</strong> — ${currentQ.explain}`, currentQ.spokenAnswer);
+        }
+      };
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+  }
+
+  // ==================== UI LISTENERS ====================
+  document.getElementById('modePlayersBtn').addEventListener('click', function () {
+    twoTeams = !twoTeams;
+    this.textContent = twoTeams ? '👥 2 Squadre: ON' : '👥 2 Squadre: OFF';
+    this.classList.toggle('active', twoTeams);
+    renderScoreboard();
+  });
+
+  document.getElementById('lapModeBtn').addEventListener('click', function () {
+    lapMode = !lapMode;
+    this.textContent = lapMode ? '🏁 Giri da 10' : '♾️ Flusso Continuo';
+    renderScoreboard();
+  });
+
+  document.getElementById('hintBtn').addEventListener('click', function () {
+    showHints = !showHints;
+    this.textContent = showHints ? '🇮🇹 Aiuto ON' : '🇮🇹 Aiuto OFF';
+    this.classList.toggle('active', showHints);
+    document.querySelectorAll('.it-hint').forEach(el => el.classList.toggle('hidden', !showHints));
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', function () {
+    window.soundEnabled = !window.soundEnabled;
+    this.textContent = window.soundEnabled ? '🔊 Audio ON' : '🔇 Audio OFF';
+    this.classList.toggle('active', window.soundEnabled);
+    if (typeof window.setSpeechEnabled === 'function') window.setSpeechEnabled(window.soundEnabled);
+    if (!window.soundEnabled && typeof window.stopSpeech === 'function') window.stopSpeech();
+  });
+
+  const glossaryPanel = document.getElementById('glossaryPanel');
+  document.getElementById('glossaryBtn').addEventListener('click', () => glossaryPanel.classList.toggle('hidden'));
+  document.getElementById('closeGlossaryBtn').addEventListener('click', () => glossaryPanel.classList.add('hidden'));
+
+  document.getElementById('skipBtn').addEventListener('click', loadQuestion);
+
+  document.querySelectorAll('.pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(x => x.classList.remove('on'));
+      p.classList.add('on');
+      activeCat = p.dataset.cat;
+      loadQuestion();
+    });
+  });
+
+  document.getElementById('nextLapBtn').addEventListener('click', () => {
+    lapNumber++;
+    questionInLap = 0;
+    document.getElementById('lapModal').classList.add('hidden');
+    document.getElementById('gameStage').classList.remove('hidden');
+    loadQuestion();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    scoreSolo = 0; scoreA = 0; scoreB = 0; streak = 0;
+    lapNumber = 1; questionInLap = 0; totalPlayed = 0; currentTurn = 'A';
+    document.getElementById('lapModal').classList.add('hidden');
+    document.getElementById('gameStage').classList.remove('hidden');
+    loadQuestion();
+  });
+
+  window.addEventListener('DOMContentLoaded', loadQuestion);
+</script>
+</body>
+</html>

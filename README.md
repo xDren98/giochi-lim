@@ -5,7 +5,7 @@ Tutti i giochi sono progettati per lezioni coinvolgenti nella scuola primaria, c
 
 ---
 
-## 📁 Struttura del Progetto (17 Giochi Interattivi)
+## 📁 Struttura del Progetto (18 Giochi Interattivi)
 
 ```text
 giochi-lim/
@@ -29,7 +29,8 @@ giochi-lim/
     ├── gioco_LIM_school_subjects.html          # Classe 5ª: School Subjects Challenge (Quiz, Orario, Speaking & Glossario)
     ├── gioco_LIM_daily_routine_invalsi.html    # Classe 5ª: A Day in English! — Missione INVALSI (4 Abilità)
     ├── gioco_LIM_avverbi_frequenza_infinito.html # Classe 5ª: Frequency Quest! (Gioco Infinito Avverbi di Frequenza)
-    └── gioco_LIM_present_simple_infinito.html  # Classe 5ª: Present Simple Arena! (Gioco Infinito 5 Sfide)
+    ├── gioco_LIM_present_simple_infinito.html  # Classe 5ª: Present Simple Arena! (Gioco Infinito 5 Sfide)
+    └── gioco_LIM_jobs_workplace.html           # Classe 5ª: Jobs & Workplaces! (Gioco Infinito 16 Mestieri)
 ```
 
 ---
