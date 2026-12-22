@@ -2,7 +2,7 @@
 trigger: always_on
 ---
 
-# Regole Progetto: Portale Giochi LIM (Scuola Gesù Eucaristico)
+# Regole Progetto: Portale Giochi LIM
 
 Questo repository contiene il portale didattico per la LIM (`https://giochi-lim-inglese.netlify.app`), collegato con auto-deploy su Netlify tramite GitHub.
 
