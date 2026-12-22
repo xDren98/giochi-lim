@@ -1,4 +1,4 @@
-# 🌟 Piattaforma Giochi LIM - Scuola Gesù Eucaristico
+# 🌟 Piattaforma Giochi LIM
 
 Piattaforma didattica per la Lavagna Interattiva Multimediale (LIM), touchscreen, tablet e PC.
 Tutti i giochi sono progettati per lezioni coinvolgenti nella scuola primaria, con pronuncia audio inglese, controlli touch e interfaccia ad alto contrasto.
