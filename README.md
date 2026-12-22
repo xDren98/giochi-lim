@@ -44,3 +44,17 @@ giochi-lim/
    ```
 3. Registra il nuovo gioco nell'array `GIOCHI` all'interno di `index.html`.
 4. Salva il file: la card comparirà automaticamente nel portale con i rispettivi filtri per classe!
+
+## 🛠️ Tecnologie
+
+- HTML, CSS e JavaScript vanilla, senza framework
+- Web Speech API e sintesi vocale per la pronuncia inglese
+- Deploy su Netlify
+
+## ▶️ Come si usa
+
+Apri `index.html` nel browser, oppure visita la versione pubblicata su Netlify. Dal portale puoi filtrare i giochi per classe, cercarli per nome e avviarli a schermo intero sulla LIM.
+
+## 👤 Autore
+
+Antonio Mello — [@xDren98](https://github.com/xDren98)
